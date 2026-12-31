@@ -39,3 +39,6 @@ Il résume le système et énonce les règles de vigilance à respecter sans exc
 7. **Conservation** : le manifeste garde au maximum 15 fichiers ; après rotation, le fichier
    quotidien le plus ancien est supprimé du dépôt (aucune archive dans `data/`). L'archive
    durable est l'historique Git.
+8. **Fichiers générés par workflows** : `veille.xml` (flux Atom) est produit par
+   `scripts/generer-rss.js` dans le workflow « Flux Atom quotidien » — ni la tâche de veille
+   ni une session de code ne le modifie à la main.

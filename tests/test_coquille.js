@@ -308,6 +308,38 @@ const check = (label, cond) => { console.log((cond ? 'OK   ' : 'ECHEC') + ' - ' 
   check('export « À lire plus tard » en JSON téléchargeable', /^data:application\/json/.test(hrefExport) && decodeURIComponent(hrefExport).indexOf('https://example.com/article') !== -1);
   ctx.setAlire([]);
 
+  // Marqueur « nouveau depuis la dernière visite » (première visite : tout est nouveau)
+  const visites = env.document.querySelectorAll('section.tab article.visite').length;
+  check('marqueur de première visite sur les articles', visites >= 10 && env.document.querySelectorAll('#tab-general article.visite').length > 0);
+
+  // Bouton « Marquer l’onglet comme lu »
+  let marques = -1, marquerOk = false;
+  try {
+    const visibleAvant = env.document.querySelectorAll('section.tab.visible')[0];
+    const nbAvant = visibleAvant ? visibleAvant.querySelectorAll('article').length : 0;
+    marques = ctx.toutMarquerLu();
+    const lusVisibles = visibleAvant ? visibleAvant.querySelectorAll('article.lu').length : 0;
+    marquerOk = marques === nbAvant && nbAvant > 0 && lusVisibles === nbAvant;
+  } catch (e) { marquerOk = false; }
+  check('marquage de l’onglet courant comme lu (' + Math.max(marques, 0) + ' article(s))', marquerOk);
+
+  // Export des échéances au format .ics
+  let ics = null;
+  try { ics = ctx.exporterEcheancesICS(); } catch (e) {}
+  const icsTexte = ics ? decodeURIComponent(ics.href) : '';
+  check('export des échéances en .ics avec dates parsées', !!ics && ics.evenements >= 5 && /BEGIN:VCALENDAR/.test(icsTexte) && /DTSTART;VALUE=DATE:\d{8}/.test(icsTexte) && /END:VCALENDAR/.test(icsTexte));
+
+  // PWA : manifeste, icône, flux Atom
+  let manifestPwa = null;
+  try { manifestPwa = JSON.parse(fs.readFileSync(__dirname + '/../manifest.webmanifest', 'utf8')); } catch (e) {}
+  check('manifeste PWA présent, valide et lié à la page', !!manifestPwa && manifestPwa.display === 'standalone' && /manifest\.webmanifest/.test(html) && fs.existsSync(__dirname + '/../icon.svg'));
+  let flux = '';
+  try { flux = fs.readFileSync(__dirname + '/../veille.xml', 'utf8'); } catch (e) {}
+  const nbEntrees = (flux.match(/<entry>/g) || []).length;
+  let totalDernier = 0;
+  for (const id of ONGLETS_LISTE) { totalDernier += (ongletDernier(id).articles || []).length; }
+  check('flux Atom généré et complet (' + nbEntrees + ' entrées)', /<feed/.test(flux) && nbEntrees === totalDernier && /rel="self"/.test(flux));
+
   // Mode hors-ligne
   check('service worker présent et référencé (mode hors-ligne)', fs.existsSync(__dirname + '/../sw.js') && /serviceWorker/.test(script));
 

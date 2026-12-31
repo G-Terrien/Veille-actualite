@@ -18,7 +18,10 @@ La page est une coquille statique pilotée par données :
 | scripts/valider-donnees.js | Validation du manifeste et du schéma de chaque fichier de données : node scripts/valider-donnees.js |
 | tests/test_coquille.js | Tests automatisés : node tests/test_coquille.js |
 | sw.js | Service worker : affichage hors-ligne (réseau d'abord, cache de repli) |
-| .github/workflows/ | CI (tests + validation à chaque push) et garde-fou quotidien (issue ouverte si aucun commit du jour à 10 h, heure de Paris en hiver) |
+| manifest.webmanifest, icon.svg | Manifeste PWA : page installable sur l'écran d'accueil d'un téléphone |
+| veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré chaque matin par workflow |
+| scripts/generer-rss.js | Génération du flux Atom : node scripts/generer-rss.js |
+| .github/workflows/ | CI (tests + validation à chaque push), flux Atom quotidien, garde-fou quotidien (issue si aucun commit du jour à 10 h, heure de Paris en hiver), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
 | robots.txt | Anti-indexation |
 
 ## Fonctionnement quotidien
@@ -29,11 +32,16 @@ La page est une coquille statique pilotée par données :
 
 ## Fonctionnalités de la page
 
-Onglets (À la une, actualités, sport, proximité, veille pédagogique), recherche, filtre par source, thème clair/sombre mémorisé, taille de police ajustable, articles « lus », « À lire plus tard » (avec export JSON téléchargeable), rappels personnels, synthèse vocale du résumé du jour, échéances à venir, météo, alerte d'obsolescence (plus de 26 heures sans mise à jour), diagnostic de chargement (un fichier du manifeste manquant est nommément signalé), mode hors-ligne via service worker, dédoublonnage entre onglets, adaptation mobile, feuille de style d'impression.
+Onglets (À la une, actualités, sport, proximité, veille pédagogique), recherche, filtre par source, thème clair/sombre mémorisé, taille de police ajustable, articles « lus » et « Marquer l'onglet comme lu », marqueur « nouveau depuis la dernière visite » (point rouge sur les articles publiés depuis la consultation précédente), « À lire plus tard » (avec export JSON téléchargeable), rappels personnels, synthèse vocale du résumé du jour, échéances à venir (exportables en calendrier .ics), météo, alerte d'obsolescence (plus de 26 heures sans mise à jour), diagnostic de chargement (un fichier du manifeste manquant est nommément signalé), mode hors-ligne via service worker, installation sur écran d'accueil (PWA), dédoublonnage entre onglets, adaptation mobile, feuille de style d'impression.
 
 ## Politique de conservation
 
 Le manifeste garde au maximum 15 fichiers de données : `data/base.json` en tête, puis les fichiers quotidiens. À chaque rotation, le fichier quotidien le plus ancien est **supprimé du dépôt** — aucune archive intermédiaire n'est conservée dans `data/`. L'archive durable reste l'historique Git : chaque commit quotidien conserve le fichier du jour correspondant.
+
+## Diffusion et audit
+
+- **Flux Atom** : `veille.xml` à la racine, contenant les articles du jour ; l'ajouter à un agrégateur de flux pour suivre la veille hors de la page. Régénéré chaque matin (10 h 30 UTC) par le workflow « Flux Atom quotidien », commité automatiquement — la tâche de veille n'est pas concernée.
+- **Audit hebdomadaire** (lundi, workflow « Audit hebdomadaire ») : vérifie que la page publiée sur GitHub Pages est identique à l'octet près à `index.html` du dépôt (empreinte SHA-256), puis note la page avec Lighthouse (performance ≥ 0,85, accessibilité et bonnes pratiques ≥ 0,9 ; seuils dans `.github/lighthouse-budget.json`).
 
 ## Si la veille n'a pas tourné
 
@@ -51,7 +59,7 @@ node tests/test_coquille.js
 node scripts/valider-donnees.js
 ```
 
-Vingt-neuf vérifications : rendu des données (attendus calculés depuis les fichiers de données, donc robustes à la mise à jour quotidienne), badges, recherche, filtre par source, export « À lire plus tard », thème, police, rappels, synthèse vocale, gestion d'erreur de chargement, diagnostic de fichier manquant, rotation du manifeste à 16 fichiers, service worker.
+Trente-quatre vérifications : rendu des données (attendus calculés depuis les fichiers de données, donc robustes à la mise à jour quotidienne), badges, recherche, filtre par source, export « À lire plus tard », marqueur de visite, marquage en bloc, export .ics des échéances, thème, police, rappels, synthèse vocale, gestion d'erreur de chargement, diagnostic de fichier manquant, rotation du manifeste à 16 fichiers, service worker, manifeste PWA, flux Atom complet.
 
 ## Historique
 
@@ -59,3 +67,4 @@ Vingt-neuf vérifications : rendu des données (attendus calculés depuis les fi
 - 2026-12-19 au 2026-12-30 : enrichissements progressifs (recherche, badges, rappels, météo, synthèse vocale, dédoublonnage, archivage hebdomadaire, passage à 6 h 30).
 - 2026-12-31 : migration vers GitHub Pages, puis passage à l'architecture pilotée par données ; Google Drive retiré de la chaîne ; chaque matin devient un commit Git.
 - 2026-12-31 (suite) : tests rendus robustes à la donnée du jour ; filtre par source, export « À lire plus tard », diagnostic de chargement, mode hors-ligne (service worker) ; validation de schéma des données, CI et garde-fou quotidien sur GitHub Actions ; politique de conservation documentée (suppression après rotation, historique Git comme archive).
+- 2026-12-31 (vague 2) : marqueur « nouveau depuis la dernière visite », « Marquer l'onglet comme lu », export des échéances en .ics, installation sur écran d'accueil (manifeste PWA + icône), flux Atom quotidien généré par workflow, audit hebdomadaire (empreinte de la page publiée + Lighthouse).
