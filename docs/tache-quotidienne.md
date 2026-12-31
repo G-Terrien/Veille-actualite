@@ -1,6 +1,6 @@
 # Tâche quotidienne (référence)
 
-La veille du matin est exécutée par le workflow Mistral « veille-quotidienne » (dossier `workflow/` du dépôt), déployé et planifié dans Studio à 6 h 30, heure de Paris. Le texte ci-dessous est la référence fonctionnelle de la procédure ; le code du workflow en est l'implémentation. Depuis la vague 3, aucun courriel d'alerte n'est envoyé (fonction retirée, l'adresse électronique du propriétaire n'apparaît donc plus dans le système).
+Le texte ci-dessous est la procédure exécutée chaque matin à 6 h 30 (heure de Paris) par la tâche planifiée « Veille informationnelle quotidienne » dans Vibe ; la version active vit dans la tâche planifiée elle-même et ce document en est la référence publique, l'adresse électronique étant volontairement expurgée. Le dossier `workflow/` du dépôt contient une implémentation prête de la même procédure en workflow Mistral, non déployée.
 
 ---
 

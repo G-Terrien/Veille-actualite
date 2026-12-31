@@ -22,13 +22,13 @@ La page est une coquille statique pilotée par données :
 | veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré chaque matin par workflow |
 | scripts/generer-rss.js | Génération du flux Atom : node scripts/generer-rss.js |
 | .github/workflows/ | CI (tests de la page et du workflow + validation à chaque push), flux Atom quotidien, garde-fou quotidien (issue si aucun commit du jour à 10 h, heure de Paris en hiver), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
-| workflow/ | Code du workflow Mistral « veille-quotidienne » : la veille du matin (pipeline déterministe, le modèle ne produit que du contenu, le code fait toutes les écritures GitHub) |
+| workflow/ | Implémentation prête mais **non déployée** de la veille en workflow Mistral (bloquée : les déploiements gérés exigent le pay-as-you-go) ; conservée comme modèle d'une future migration |
 | tests/test_workflow.py | Tests de la logique pure du workflow : python3 tests/test_workflow.py |
 | robots.txt | Anti-indexation |
 
 ## Fonctionnement quotidien
 
-1. 6 h 30 (heure de Paris) : le workflow Mistral « veille-quotidienne » (dossier `workflow/`, déployé et planifié dans Studio) recherche les actualités (dix thèmes + veille pédagogique), détecte les nouveautés via etat.txt, écrit data/veille-AAAA-MM-JJ.json, met à jour le manifeste et l'état. La procédure fonctionnelle de référence est documentée dans docs/tache-quotidienne.md. Aucun courriel d'alerte n'est envoyé.
+1. 6 h 30 (heure de Paris) : la tâche planifiée Vibe « Veille informationnelle quotidienne » recherche les actualités (dix thèmes + veille pédagogique), détecte les nouveautés via etat.txt, écrit data/veille-AAAA-MM-JJ.json, met à jour le manifeste et l'état. La procédure complète est documentée dans docs/tache-quotidienne.md.
 2. La page charge le manifeste puis les fichiers de données, marque les articles du dernier jour (bordure rouge, badges sur les onglets), plafonne chaque onglet à dix articles.
 3. Chaque commit quotidien constitue une archive dans l'historique Git.
 
@@ -71,4 +71,4 @@ Trente-quatre vérifications : rendu des données (attendus calculés depuis les
 - 2026-12-31 : migration vers GitHub Pages, puis passage à l'architecture pilotée par données ; Google Drive retiré de la chaîne ; chaque matin devient un commit Git.
 - 2026-12-31 (suite) : tests rendus robustes à la donnée du jour ; filtre par source, export « À lire plus tard », diagnostic de chargement, mode hors-ligne (service worker) ; validation de schéma des données, CI et garde-fou quotidien sur GitHub Actions ; politique de conservation documentée (suppression après rotation, historique Git comme archive).
 - 2026-12-31 (vague 2) : marqueur « nouveau depuis la dernière visite », « Marquer l'onglet comme lu », export des échéances en .ics, installation sur écran d'accueil (manifeste PWA + icône), flux Atom quotidien généré par workflow, audit hebdomadaire (empreinte de la page publiée + Lighthouse).
-- 2027 (vague 3) : la veille du matin devient un workflow Mistral déployé et planifié dans Studio (`workflow/`, schedule 6 h 30 Europe/Paris) ; suppression du courriel d'alerte ; la tâche planifiée Vibe d'origine est retirée après la première exécution validée.
+- 2027 (vague 3) : implémentation de la veille en workflow Mistral (`workflow/`, planifié pour un déploiement à 6 h 30 Europe/Paris) ; le déploiement est différé faute de pay-as-you-go, la tâche planifiée Vibe reste active et le code est conservé comme modèle.
