@@ -18,7 +18,7 @@ La page est une coquille statique pilotée par données :
 | scripts/valider-donnees.js | Validation du manifeste et du schéma de chaque fichier de données : node scripts/valider-donnees.js |
 | tests/test_coquille.js | Tests automatisés : node tests/test_coquille.js |
 | sw.js | Service worker : affichage hors-ligne (réseau d'abord, cache de repli) |
-| .github/workflows/ | CI (tests + validation à chaque push) et garde-fou quotidien (issue ouverte si aucun commit du jour à 8 h) |
+| .github/workflows/ | CI (tests + validation à chaque push) et garde-fou quotidien (issue ouverte si aucun commit du jour à 10 h, heure de Paris en hiver) |
 | robots.txt | Anti-indexation |
 
 ## Fonctionnement quotidien
