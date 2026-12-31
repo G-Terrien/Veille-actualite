@@ -13,5 +13,7 @@ jobs:
           node-version: 20
       - name: Tests de la page
         run: node tests/test_coquille.js
+      - name: Tests du workflow de veille (logique pure)
+        run: python3 tests/test_workflow.py
       - name: Validation des données
         run: node scripts/valider-donnees.js

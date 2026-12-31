@@ -23,14 +23,17 @@ Il résume le système et énonce les règles de vigilance à respecter sans exc
 1. **Ne jamais faire transiter le contenu de la page par l'IA.** La page est assemblée dans
    le navigateur à partir des fichiers de données ; aucun contenu de la page ne doit passer
    par un modèle de langage pour être réécrit, résumé ou « amélioré ».
-2. **Ne jamais supprimer ni désactiver la tâche planifiée** de veille quotidienne. Elle tourne
-   indépendamment de toute session de code ; aucun travail ici ne doit la modifier.
+2. **Ne jamais supprimer ni désactiver le workflow de veille quotidien** (déploiement Mistral
+   `veille-quotidienne`, schedule 6 h 30 Europe/Paris) ni son schedule. Il tourne indépendamment
+   de toute session de code ; aucun travail ici ne doit le modifier sans accord explicite du
+   propriétaire.
 3. **Expurger les données personnelles du dépôt public.** Ce dépôt est public : ne jamais
    y écrire d'adresse électronique, de coordonnée privée ou de donnée personnelle.
    Les références publiées (README, docs) sont volontairement expurgées.
-4. **Limiter les modifications de la tâche quotidienne** aux seuls fichiers
+4. **Limiter les modifications de la veille quotidienne** aux seuls fichiers
    `data/veille-AAAA-MM-JJ.json`, `data/manifest.json` et `etat.txt`. Ne jamais modifier
    `index.html`, `data/base.json`, `scripts/` ou `robots.txt` lors de la veille.
+   **Aucun courriel d'alerte n'est envoyé** (fonction retirée).
 5. **Ne pas utiliser Google Drive** ni aucun autre service de fichiers : le dépôt Git est la
    source de vérité.
 6. **Le JSON doit être strictement valide** : pas de commentaire, pas de virgule superflue,

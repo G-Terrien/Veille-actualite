@@ -1,0 +1,8 @@
+[project]
+name = "veille-worker"
+version = "0.1.0"
+description = "Worker de la veille informationnelle quotidienne (Veille-actualite)"
+requires-python = ">=3.12"
+dependencies = [
+    "mistralai-workflows[mistralai]>=4.5.0",
+]
