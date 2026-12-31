@@ -1,5 +1,6 @@
 {
  "fichiers": [
-  "data/base.json"
+  "data/base.json",
+  "data/veille-2026-12-31.json"
  ]
 }
