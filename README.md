@@ -15,7 +15,10 @@ La page est une coquille statique pilotée par données :
 | data/veille-AAAA-MM-JJ.json | Fichier du jour, écrit chaque matin par la tâche planifiée (nouveautés uniquement) |
 | etat.txt | Mémoire des articles déjà relevés (détection des nouveautés) |
 | scripts/migrer.js | Script de migration unique (page statique vers données), conservé pour mémoire |
+| scripts/valider-donnees.js | Validation du manifeste et du schéma de chaque fichier de données : node scripts/valider-donnees.js |
 | tests/test_coquille.js | Tests automatisés : node tests/test_coquille.js |
+| sw.js | Service worker : affichage hors-ligne (réseau d'abord, cache de repli) |
+| .github/workflows/ | CI (tests + validation à chaque push) et garde-fou quotidien (issue ouverte si aucun commit du jour à 8 h) |
 | robots.txt | Anti-indexation |
 
 ## Fonctionnement quotidien
@@ -26,18 +29,33 @@ La page est une coquille statique pilotée par données :
 
 ## Fonctionnalités de la page
 
-Onglets (À la une, actualités, sport, proximité, veille pédagogique), recherche, thème clair/sombre mémorisé, taille de police ajustable, articles « lus », « À lire plus tard », rappels personnels, synthèse vocale du résumé du jour, échéances à venir, météo, alerte d'obsolescence (plus de 26 heures sans mise à jour), dédoublonnage entre onglets, adaptation mobile, feuille de style d'impression.
+Onglets (À la une, actualités, sport, proximité, veille pédagogique), recherche, filtre par source, thème clair/sombre mémorisé, taille de police ajustable, articles « lus », « À lire plus tard » (avec export JSON téléchargeable), rappels personnels, synthèse vocale du résumé du jour, échéances à venir, météo, alerte d'obsolescence (plus de 26 heures sans mise à jour), diagnostic de chargement (un fichier du manifeste manquant est nommément signalé), mode hors-ligne via service worker, dédoublonnage entre onglets, adaptation mobile, feuille de style d'impression.
+
+## Politique de conservation
+
+Le manifeste garde au maximum 15 fichiers de données : `data/base.json` en tête, puis les fichiers quotidiens. À chaque rotation, le fichier quotidien le plus ancien est **supprimé du dépôt** — aucune archive intermédiaire n'est conservée dans `data/`. L'archive durable reste l'historique Git : chaque commit quotidien conserve le fichier du jour correspondant.
+
+## Si la veille n'a pas tourné
+
+Le workflow « Garde-fou veille quotidienne » ouvre automatiquement une issue si aucun commit n'est fait un jour donné. Pour rattraper un jour manquant :
+
+1. Créer le fichier du jour `data/veille-AAAA-MM-JJ.json` au format normal (voir docs/tache-quotidienne.md) ; en l'absence de nouveauté, un fichier minimal suffit : `maj` et `titre` à jour, `aLaUne` et `veillePedagogique` vides, dix onglets vides, `echeances` et `meteo` de la veille.
+2. L'ajouter en fin de tableau `fichiers` dans `data/manifest.json` (base en tête, maximum 15 entrées ; supprimer le plus ancien si besoin).
+3. Vérifier : `node scripts/valider-donnees.js` puis `node tests/test_coquille.js`.
+4. Commiter et pousser sur `main`.
 
 ## Tests
 
 ```bash
 node tests/test_coquille.js
+node scripts/valider-donnees.js
 ```
 
-Dix-neuf vérifications : rendu des données, badges, recherche, thème, police, rappels, synthèse vocale, gestion d'erreur de chargement.
+Vingt-neuf vérifications : rendu des données (attendus calculés depuis les fichiers de données, donc robustes à la mise à jour quotidienne), badges, recherche, filtre par source, export « À lire plus tard », thème, police, rappels, synthèse vocale, gestion d'erreur de chargement, diagnostic de fichier manquant, rotation du manifeste à 16 fichiers, service worker.
 
 ## Historique
 
 - 2026-12-19 : première version sur Google Drive, dix onglets, mise à jour quotidienne par tâche planifiée à 7 h 30.
 - 2026-12-19 au 2026-12-30 : enrichissements progressifs (recherche, badges, rappels, météo, synthèse vocale, dédoublonnage, archivage hebdomadaire, passage à 6 h 30).
 - 2026-12-31 : migration vers GitHub Pages, puis passage à l'architecture pilotée par données ; Google Drive retiré de la chaîne ; chaque matin devient un commit Git.
+- 2026-12-31 (suite) : tests rendus robustes à la donnée du jour ; filtre par source, export « À lire plus tard », diagnostic de chargement, mode hors-ligne (service worker) ; validation de schéma des données, CI et garde-fou quotidien sur GitHub Actions ; politique de conservation documentée (suppression après rotation, historique Git comme archive).
