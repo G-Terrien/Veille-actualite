@@ -57,6 +57,7 @@
   div.recherche { max-width: 860px; margin: 0 auto .8rem auto; padding: 0 1rem; text-align: center; }
   div.recherche input { width: 100%; max-width: 480px; padding: .5rem .8rem; font-size: .95rem; font-family: inherit; border: 2px solid var(--mycyan); border-radius: 6px; background: var(--bg-section); color: var(--texte); box-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
   div.recherche input:focus { outline: 2px solid var(--bleu); }
+  div.recherche select { width: 100%; max-width: 480px; margin-top: .4rem; padding: .4rem .6rem; font-size: .9rem; font-family: inherit; border: 2px solid var(--mycyan); border-radius: 6px; background: var(--bg-section); color: var(--texte); }
   p.resultat { text-align: center; color: var(--gris); font-size: .85rem; margin: 0 0 .8rem 0; display: none; }
   nav.tabs button .badge { display: inline-block; margin-left: .4rem; padding: .05rem .45rem; font-size: .75rem; font-weight: bold; border-radius: 10px; background: var(--rouge); color: #ffffff; vertical-align: middle; }
   article.nouveau { border: 2px solid var(--rouge); }
@@ -73,6 +74,8 @@
   div.alire-box h2 { font-size: 1rem; margin: 0 0 .4rem 0; }
   div.alire-box ul { margin: 0; padding: 0 0 0 1.2rem; }
   div.alire-box li { font-size: .9rem; line-height: 1.45; margin: .25rem 0; }
+  div.alire-actions { margin-top: .5rem; text-align: right; }
+  div.alire-actions button { padding: .3rem .8rem; font-size: .82rem; font-family: inherit; border: 1px solid var(--mycyan); border-radius: 6px; background: var(--mycyan); color: #1b1b1f; font-weight: bold; cursor: pointer; }
   div.rappels-box { display: none; max-width: 860px; margin: 0 auto .8rem auto; padding: 0 1rem; }
   div.rappels-box .alire-inner { background: var(--myyellow); border: 2px solid var(--mycyan); border-radius: 8px; box-shadow: 5px 5px 8px rgba(0,0,0,0.15); padding: .7rem 1rem; }
   div.rappels-box h2 { font-size: 1rem; margin: 0 0 .4rem 0; }
@@ -156,6 +159,7 @@
   <div class="alire-inner">
     <h2>À lire plus tard</h2>
     <ul id="alireListe"></ul>
+    <div class="alire-actions"><button type="button" onclick="exportAlire()">Exporter (JSON)</button></div>
   </div>
 </div>
 <div class="rappels-box" id="rappelsBox" data-ouvert="0">
@@ -183,7 +187,7 @@
     </div>
   </div>
 </div>
-<div class="recherche"><input type="search" id="rechercheInput" placeholder="Rechercher dans les articles…" oninput="rechercheArticles(this.value)"></div>
+<div class="recherche"><input type="search" id="rechercheInput" placeholder="Rechercher dans les articles…" oninput="rechercheArticles(this.value)"><select id="sourceSelect" aria-label="Filtrer par source" onchange="filtrerParSource(this.value)"><option value="">Toutes les sources</option></select></div>
 <p class="resultat" id="resultatRecherche"></p>
 <div class="selecttabs"><select id="tabsSelect" aria-label="Choisir un onglet"></select></div>
 <nav class="tabs">
@@ -298,6 +302,19 @@ function toggleAlire() {
   if (!box) { return; }
   if (box.style.display === 'block') { box.style.display = 'none'; box.setAttribute('data-ouvert', '0'); }
   else { box.style.display = 'block'; box.setAttribute('data-ouvert', '1'); }
+}
+function exportAlire() {
+  var donnees = JSON.stringify({ exporte: new Date().toISOString(), articles: getAlire() }, null, 2);
+  var href = 'data:application/json;charset=utf-8,' + encodeURIComponent(donnees);
+  try {
+    var a = document.createElement('a');
+    a.setAttribute('href', href);
+    a.setAttribute('download', 'a-lire-plus-tard.json');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch (e) {}
+  return href;
 }
 function majEtoiles() {
   var arts = document.querySelectorAll('section.tab article');
@@ -422,6 +439,58 @@ function rechercheArticles(q) {
   }
   if (p) { p.style.display = 'block'; p.textContent = total + ' article(s) trouvé(s) pour « ' + q.trim() + ' »'; }
 }
+function construireFiltreSources() {
+  var sel = document.getElementById('sourceSelect');
+  if (!sel) { return; }
+  while (sel.children.length > 1) { sel.removeChild(sel.children[1]); }
+  var metas = document.querySelectorAll('section.tab article .meta');
+  var vus = {};
+  var ordre = [];
+  for (var i = 0; i < metas.length; i++) {
+    var s = metas[i].textContent.split(' — ')[0].trim();
+    if (s && !vus[s]) { vus[s] = true; ordre.push(s); }
+  }
+  ordre.sort(function(a, b) { return a.localeCompare(b, 'fr'); });
+  for (var j = 0; j < ordre.length; j++) {
+    var op = document.createElement('option');
+    op.value = ordre[j];
+    op.textContent = ordre[j];
+    sel.appendChild(op);
+  }
+}
+function filtrerParSource(v) {
+  var sections = document.querySelectorAll('section.tab');
+  var p = document.getElementById('resultatRecherche');
+  var source = String(v || '').trim();
+  if (source === '') {
+    for (var i = 0; i < sections.length; i++) {
+      var items = sections[i].querySelectorAll('article, li');
+      for (var j = 0; j < items.length; j++) { items[j].style.display = ''; }
+      sections[i].classList.remove('visible');
+    }
+    var activeBtn = document.querySelector('nav.tabs button.active');
+    if (activeBtn) { document.getElementById(activeBtn.getAttribute('data-tab')).classList.add('visible'); }
+    if (p) { p.style.display = 'none'; p.textContent = ''; }
+    return;
+  }
+  var total = 0;
+  for (var k = 0; k < sections.length; k++) {
+    var sec = sections[k];
+    var arts = sec.querySelectorAll('article');
+    var matches = 0;
+    for (var m = 0; m < arts.length; m++) {
+      var meta = arts[m].querySelector('.meta');
+      var ok = meta ? (meta.textContent.split(' — ')[0].trim() === source) : false;
+      arts[m].style.display = ok ? '' : 'none';
+      if (ok) { matches++; }
+    }
+    var lis = sec.querySelectorAll('li');
+    for (var n = 0; n < lis.length; n++) { lis[n].style.display = 'none'; }
+    total += matches;
+    sec.classList.toggle('visible', matches > 0);
+  }
+  if (p) { p.style.display = 'block'; p.textContent = total + ' article(s) pour la source « ' + source + ' »'; }
+}
 function applyTheme(t) {
   document.body.classList.toggle('dark', t === 'dark');
   var b = document.getElementById('themeBtn');
@@ -509,13 +578,20 @@ function chargerFichier(f) {
 function chargerDonnees() {
   return fetch('data/manifest.json').then(function(r) { if (!r.ok) { throw new Error('manifest'); } return r.json(); }).then(function(m) {
     var fichiers = (m && m.fichiers ? m.fichiers : []).slice(-15);
-    return Promise.all(fichiers.map(function(f) { return chargerFichier(f).catch(function() { return null; }); }))
-      .then(function(ds) { return { fichiers: fichiers, donnees: ds.filter(function(d) { return d; }) }; });
+    var echecs = [];
+    return Promise.all(fichiers.map(function(f) { return chargerFichier(f).then(function(d) { return d; }, function() { echecs.push(f); return null; }); }))
+      .then(function(ds) { return { fichiers: fichiers, echecs: echecs, donnees: ds.filter(function(d) { return d; }) }; });
   });
 }
 function afficherErreur() {
   var c = document.getElementById('laluneContenu');
   if (c) { c.innerHTML = '<p>Impossible de charger la veille pour le moment. Rechargez la page dans quelques instants.</p>'; }
+}
+function afficherDiagnostic(echecs) {
+  var a = document.getElementById('alerteMaj');
+  if (!a || !echecs || echecs.length === 0) { return; }
+  a.textContent = 'Problème de chargement : ' + echecs.join(', ') + '. La veille du jour est peut-être incomplète ; rechargez la page dans quelques instants.';
+  a.style.display = 'block';
 }
 function afficherDonnees(res) {
   var donnees = res.donnees;
@@ -554,6 +630,8 @@ function afficherDonnees(res) {
   }
   initLus();
   majEtoiles();
+  construireFiltreSources();
+  afficherDiagnostic(res.echecs);
   verifierMaj();
   ouvertureIntelligente();
 }
@@ -594,6 +672,11 @@ function afficherDonnees(res) {
     window.addEventListener('scroll', function() { hp.style.display = (window.scrollY > 400) ? 'block' : 'none'; }, { passive: true });
   }
   chargerDonnees().then(afficherDonnees).catch(function() { afficherErreur(); });
+  try {
+    if (window.navigator && window.navigator.serviceWorker && typeof location === 'object' && location.protocol === 'https:') {
+      window.navigator.serviceWorker.register('sw.js');
+    }
+  } catch (e) {}
 })();
 </script>
 </body>

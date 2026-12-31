@@ -34,4 +34,8 @@ Il résume le système et énonce les règles de vigilance à respecter sans exc
 5. **Ne pas utiliser Google Drive** ni aucun autre service de fichiers : le dépôt Git est la
    source de vérité.
 6. **Le JSON doit être strictement valide** : pas de commentaire, pas de virgule superflue,
-   guillemets échappés ; vérifier la validité avant chaque envoi.
+   guillemets échappés ; vérifier la validité avant chaque envoi
+   (`node scripts/valider-donnees.js` et `node tests/test_coquille.js`).
+7. **Conservation** : le manifeste garde au maximum 15 fichiers ; après rotation, le fichier
+   quotidien le plus ancien est supprimé du dépôt (aucune archive dans `data/`). L'archive
+   durable est l'historique Git.
