@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="veille.xml" title="Veille informationnelle (Atom)">
 <title>Veille informationnelle — G. Terrien</title>
 <style>
   :root { --mycyan: #00D4E6; --myyellow: #FFFFCC; --bleu: #0000EE; --rouge: #FF0000; --gris: #666666; --bg-page: #ffffff; --bg-section: #ffffff; --texte: #222222; --bord-fancy: #cccccc; }
@@ -48,6 +51,8 @@
   div.blocs-haut > div { flex: 1 1 0; min-width: 0; }
   div.echeances .echeances-box { background: var(--myyellow); border: 2px solid var(--mycyan); border-radius: 8px; box-shadow: 5px 5px 8px rgba(0,0,0,0.15); padding: .7rem 1rem; }
   div.echeances h2 { font-size: 1rem; margin: 0 0 .4rem 0; }
+  div.echeances .echeances-actions { text-align: right; margin-top: .4rem; }
+  div.echeances .echeances-actions button { padding: .25rem .7rem; font-size: .8rem; font-family: inherit; border: 1px solid var(--mycyan); border-radius: 6px; background: var(--mycyan); color: #1b1b1f; font-weight: bold; cursor: pointer; }
   div.echeances ul { margin: 0; padding: 0 0 0 1.2rem; }
   div.echeances li { font-size: .9rem; line-height: 1.45; margin: .2rem 0; }
   div.meteo .meteo-box { background: var(--myyellow); border: 2px solid var(--mycyan); border-radius: 8px; box-shadow: 5px 5px 8px rgba(0,0,0,0.15); padding: .7rem 1rem; }
@@ -61,6 +66,7 @@
   p.resultat { text-align: center; color: var(--gris); font-size: .85rem; margin: 0 0 .8rem 0; display: none; }
   nav.tabs button .badge { display: inline-block; margin-left: .4rem; padding: .05rem .45rem; font-size: .75rem; font-weight: bold; border-radius: 10px; background: var(--rouge); color: #ffffff; vertical-align: middle; }
   article.nouveau { border: 2px solid var(--rouge); }
+  article.visite h3::before { content: '● '; color: var(--rouge); font-size: .8em; }
   article.lu { opacity: .55; }
   div.toolbar { max-width: 860px; margin: 0 auto .8rem auto; padding: 0 1rem; text-align: center; }
   div.toolbar button { margin: 0 .25rem; padding: .35rem .8rem; font-size: .88rem; font-family: inherit; border: 2px solid var(--mycyan); border-radius: 6px; background: var(--myyellow); color: var(--bleu); font-weight: bold; cursor: pointer; box-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
@@ -154,6 +160,7 @@
   <button type="button" onclick="taillePolice(1)" aria-label="Agrandir la taille du texte">A+</button>
   <button type="button" id="alireBtn" onclick="toggleAlire()">À lire plus tard (0)</button>
   <button type="button" id="rappelsBtn" onclick="toggleRappels()">Mes rappels (0)</button>
+  <button type="button" onclick="toutMarquerLu()">Marquer l’onglet comme lu</button>
 </div>
 <div class="alire-box" id="alireBox" data-ouvert="0">
   <div class="alire-inner">
@@ -178,6 +185,7 @@
     <div class="echeances-box">
       <h2>Échéances à venir</h2>
       <ul id="echeancesListe"></ul>
+      <div class="echeances-actions"><button type="button" onclick="exporterEcheancesICS()">Export calendrier (.ics)</button></div>
     </div>
   </div>
   <div class="meteo">
@@ -253,6 +261,89 @@ function taillePolice(sens) {
 function getLus() { try { return JSON.parse(localStorage.getItem('veille-lus') || '{}'); } catch (e) { return {}; } }
 function setLus(o) { try { localStorage.setItem('veille-lus', JSON.stringify(o)); } catch (e) {} }
 function articleKey(a) { var h = a.querySelector('h3'); return h ? h.textContent.trim() : ''; }
+function dateMaj(s) {
+  var m = String(s || '').match(/(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/);
+  if (!m) { return null; }
+  return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10), parseInt(m[4], 10), parseInt(m[5], 10));
+}
+function getDerniereVisite() {
+  try { var v = parseInt(localStorage.getItem('veille-visite') || '0', 10); return isNaN(v) ? 0 : v; } catch (e) { return 0; }
+}
+function toutMarquerLu() {
+  var visible = document.querySelectorAll('section.tab.visible')[0];
+  if (!visible) { return 0; }
+  var arts = visible.querySelectorAll('article');
+  var lus = getLus();
+  var n = 0;
+  for (var i = 0; i < arts.length; i++) {
+    var k = articleKey(arts[i]);
+    if (k && !lus[k]) { lus[k] = Date.now(); arts[i].classList.add('lu'); n++; }
+  }
+  setLus(lus);
+  return n;
+}
+var MOIS_FR = { 'janvier': 0, 'février': 1, 'fevrier': 1, 'mars': 2, 'avril': 3, 'mai': 4, 'juin': 5, 'juillet': 6, 'août': 7, 'aout': 7, 'septembre': 8, 'octobre': 9, 'novembre': 10, 'décembre': 11, 'decembre': 11 };
+function dateDepuisTexte(t) {
+  var s = String(t).toLowerCase();
+  var m = s.match(/\b(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\b(?:\s*(\d{4}))?/);
+  var jour = null, mois = null, an = null;
+  if (m) { jour = parseInt(m[1], 10); mois = MOIS_FR[m[2]]; an = m[3] ? parseInt(m[3], 10) : null; }
+  else {
+    var d = s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+    if (!d) { return null; }
+    jour = parseInt(d[1], 10); mois = parseInt(d[2], 10) - 1;
+    an = d[3] ? parseInt(d[3].length === 2 ? '20' + d[3] : d[3], 10) : null;
+  }
+  if (isNaN(jour) || mois === null || isNaN(mois)) { return null; }
+  var ref = new Date();
+  if (an === null) {
+    an = ref.getFullYear();
+    var essaie = new Date(an, mois, jour);
+    if (essaie < ref) { an = an + 1; }
+  }
+  var d2 = new Date(an, mois, jour);
+  if (d2.getDate() !== jour || d2.getMonth() !== mois) { return null; }
+  return d2;
+}
+function icsStamp(d) {
+  var p = function(n, l) { n = String(n); while (n.length < (l || 2)) { n = '0' + n; } return n; };
+  return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+}
+function icsDateJour(d) {
+  var p = function(n) { n = String(n); while (n.length < 2) { n = '0' + n; } return n; };
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+}
+function icsEscape(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function exporterEcheancesICS() {
+  var lis = document.querySelectorAll('#echeancesListe li');
+  var l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Veille-actualite//Echeances//FR'];
+  var n = 0;
+  for (var i = 0; i < lis.length; i++) {
+    var texte = lis[i].textContent.replace(/\s+/g, ' ').trim();
+    var d = dateDepuisTexte(texte);
+    if (!d) { continue; }
+    n++;
+    var lendemain = new Date(d.getTime() + 86400000);
+    l.push('BEGIN:VEVENT');
+    l.push('UID:echeance-' + icsDateJour(d) + '-' + i + '@veille-actualite');
+    l.push('DTSTAMP:' + icsStamp(new Date()));
+    l.push('DTSTART;VALUE=DATE:' + icsDateJour(d));
+    l.push('DTEND;VALUE=DATE:' + icsDateJour(lendemain));
+    l.push('SUMMARY:' + icsEscape(texte.slice(0, 140)));
+    l.push('END:VEVENT');
+  }
+  l.push('END:VCALENDAR');
+  var href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(l.join('\r\n'));
+  try {
+    var a = document.createElement('a');
+    a.setAttribute('href', href);
+    a.setAttribute('download', 'echeances.ics');
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch (e) {}
+  return { href: href, evenements: n };
+}
 function initLus() {
   var arts = document.querySelectorAll('section.tab article');
   var lus = getLus();
@@ -563,8 +654,12 @@ function ouvertureIntelligente() {
   showTab(btns[meilleur].getAttribute('data-tab'), btns[meilleur]);
 }
 function echapper(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function htmlArticle(a, nouveau) {
-  return '<article' + (nouveau ? ' class="nouveau"' : '') + '><h3><a href="' + echapper(a.url) + '" target="_blank" rel="noopener">' + echapper(a.titre) + '</a></h3><p class="resume">' + echapper(a.resume) + '</p><div class="meta">' + echapper(a.source) + ' — <a href="' + echapper(a.url) + '" target="_blank" rel="noopener">Lire l\'article complet</a></div></article>';
+function htmlArticle(a, nouveau, visite) {
+  var classes = [];
+  if (nouveau) { classes.push('nouveau'); }
+  if (visite) { classes.push('visite'); }
+  var attrClass = classes.length ? ' class="' + classes.join(' ') + '"' : '';
+  return '<article' + attrClass + '><h3><a href="' + echapper(a.url) + '" target="_blank" rel="noopener">' + echapper(a.titre) + '</a></h3><p class="resume">' + echapper(a.resume) + '</p><div class="meta">' + echapper(a.source) + ' — <a href="' + echapper(a.url) + '" target="_blank" rel="noopener">Lire l\'article complet</a></div></article>';
 }
 function injecterHTML(parent, html) {
   var temp = document.createElement('div');
@@ -603,6 +698,7 @@ function afficherDonnees(res) {
   document.getElementById('echeancesListe').innerHTML = (plusRecent.echeances || []).join('');
   document.getElementById('meteoListe').innerHTML = (plusRecent.meteo || []).join('');
   document.getElementById('vpContenu').innerHTML = plusRecent.veillePedagogique || '';
+  var derniereVisite = getDerniereVisite();
   for (var t = 0; t < ONGLETS_ACTU.length; t++) {
     var id = ONGLETS_ACTU[t];
     var sec = document.getElementById(id);
@@ -611,11 +707,13 @@ function afficherDonnees(res) {
     for (var i = donnees.length - 1; i >= 0; i--) {
       var o = (donnees[i].onglets && donnees[i].onglets[id]) ? donnees[i].onglets[id] : { articles: [], renvois: [] };
       var estRecent = (i === donnees.length - 1);
-      for (var j = 0; j < (o.articles || []).length; j++) { articles.push({ a: o.articles[j], nouveau: estRecent }); }
+      var dm = dateMaj(donnees[i].maj);
+      var apresVisite = !!(dm && dm.getTime() > derniereVisite);
+      for (var j = 0; j < (o.articles || []).length; j++) { articles.push({ a: o.articles[j], nouveau: estRecent, visite: apresVisite }); }
       for (var k = 0; k < (o.renvois || []).length; k++) { renvois.push(o.renvois[k]); }
     }
     var html = '';
-    for (var m = 0; m < articles.length && m < 10; m++) { html += htmlArticle(articles[m].a, articles[m].nouveau); }
+    for (var m = 0; m < articles.length && m < 10; m++) { html += htmlArticle(articles[m].a, articles[m].nouveau, articles[m].visite); }
     for (var n = 0; n < renvois.length; n++) { html += renvois[n]; }
     injecterHTML(sec, html);
     var btn = document.querySelector('nav.tabs button[data-tab="' + id + '"]');
@@ -634,6 +732,7 @@ function afficherDonnees(res) {
   afficherDiagnostic(res.echecs);
   verifierMaj();
   ouvertureIntelligente();
+  try { localStorage.setItem('veille-visite', String(Date.now())); } catch (e) {}
 }
 (function() {
   var saved = null;
