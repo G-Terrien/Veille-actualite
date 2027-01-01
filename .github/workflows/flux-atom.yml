@@ -1,7 +1,9 @@
-name: Flux Atom quotidien
+name: Flux Atom
 on:
-  schedule:
-    - cron: '30 9 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Générer veille.xml depuis les données du jour
+      - name: Régénérer veille.xml depuis les données
         run: node scripts/generer-rss.js
       - name: Commettre le flux s'il a changé
         run: |

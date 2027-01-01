@@ -19,9 +19,9 @@ La page est une coquille statique pilotée par données :
 | tests/test_coquille.js | Tests automatisés : node tests/test_coquille.js |
 | sw.js | Service worker : affichage hors-ligne (réseau d'abord, cache de repli) |
 | manifest.webmanifest, icon.svg | Manifeste PWA : page installable sur l'écran d'accueil d'un téléphone |
-| veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré chaque matin par workflow |
+| veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré automatiquement à chaque commit touchant data/ |
 | scripts/generer-rss.js | Génération du flux Atom : node scripts/generer-rss.js |
-| .github/workflows/ | CI (tests de la page et du workflow + validation à chaque push), flux Atom quotidien, garde-fou quotidien (issue si aucun commit du jour à 10 h, heure de Paris en hiver), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
+| .github/workflows/ | CI (tests de la page et du workflow + validation à chaque push), flux Atom régénéré à chaque commit de données, garde-fou quotidien (issue si aucun commit du jour, 12 h 23 heure de Paris en hiver, minute creuse pour limiter les retards du planificateur GitHub), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
 | workflow/ | Implémentation prête mais **non déployée** de la veille en workflow Mistral (bloquée : les déploiements gérés exigent le pay-as-you-go) ; conservée comme modèle d'une future migration |
 | tests/test_workflow.py | Tests de la logique pure du workflow : python3 tests/test_workflow.py |
 | robots.txt | Anti-indexation |
@@ -42,7 +42,7 @@ Le manifeste garde au maximum 15 fichiers de données : `data/base.json` en têt
 
 ## Diffusion et audit
 
-- **Flux Atom** : `veille.xml` à la racine, contenant les articles du jour ; l'ajouter à un agrégateur de flux pour suivre la veille hors de la page. Régénéré chaque matin (10 h 30 UTC) par le workflow « Flux Atom quotidien », commité automatiquement — la tâche de veille n'est pas concernée.
+- **Flux Atom** : `veille.xml` à la racine, contenant les articles du jour ; l'ajouter à un agrégateur de flux pour suivre la veille hors de la page. Régénéré automatiquement par le workflow « Flux Atom » **à chaque commit touchant `data/`** (indépendant du planificateur GitHub, donc toujours synchrone avec la veille), commité automatiquement — la tâche de veille n'est pas concernée.
 - **Audit hebdomadaire** (lundi, workflow « Audit hebdomadaire ») : vérifie que la page publiée sur GitHub Pages est identique à l'octet près à `index.html` du dépôt (empreinte SHA-256), puis note la page avec Lighthouse (performance ≥ 0,85, accessibilité et bonnes pratiques ≥ 0,9 ; seuils dans `.github/lighthouse-budget.json`).
 
 ## Si la veille n'a pas tourné
