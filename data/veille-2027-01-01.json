@@ -1,0 +1,212 @@
+{
+  "maj": "01/01/2027 06:30",
+  "titre": "À la une — vendredi 1er janvier 2027",
+  "aLaUne": "<h3 class=\"alerte-titre\">Alertes</h3><ul><li><span class=\"alerte-mot\">Alerte — Parcoursup :</span> les changements 2027 pour les lycéens et les étudiants (bac, Parcoursup, stages) <a href=\"https://diplomeo.com/actualite-lyceens_etudiants_ce_qui_change_2027\" target=\"_blank\" rel=\"noopener\">Lire.</a></li></ul><ul><li><span class=\"theme\">Actualités :</span> derniers vœux de M. Macron et passage à 2027 <a href=\"https://www.20minutes.fr/societe/4272842-20261231-direct-nouvel-an-derniers-voeux-macron-important-dispositif-securite-place\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Maths et sciences :</span> les avancées de 2027 attendues selon Nature <a href=\"https://www.rts.ch/info/sciences-tech/2026/article/science-en-2027-4-grandes-avancees-attendues-selon-nature-29463411.html\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Orientation :</span> ce qui change en 2027 pour les lycéens <a href=\"https://diplomeo.com/actualite-lyceens_etudiants_ce_qui_change_2027\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">OM :</span> reprise samedi à Brest et mercato d'hiver ouvert <a href=\"https://www.foot01.com/ligue1/tv-brest-om-a-quelle-heure-et-sur-quelle-chaine-333600\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Sport français :</span> les Bleus du handball sans Descat pour le Mondial <a href=\"https://www.fussballnationalmannschaft.net/handball-wm-2027-frankreich-kader-mem-descat-gruppe-123362292.html\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Syndicat :</span> rassemblements interdits près de 20 lycées parisiens la semaine de la rentrée <a href=\"https://www.europe1.fr/societe/paris-la-prefecture-de-police-interdit-les-rassemblements-pres-de-lycees-et-sites-universitaires-des-lundi-1266865\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Local :</span> tempête Éric, point sur la situation à Nantes <a href=\"https://metropole.nantes.fr/actualites/direct-tempete-eric-le-point-sur-la-situation-a-nantes\" target=\"_blank\" rel=\"noopener\">Lire.</a></li></ul>",
+  "echeances": [
+    "<li><strong>2 janvier :</strong> reprise de la Ligue 1 avec Brest-OM au Francis-Le Blé (17 h, Ligue 1+).</li>",
+    "<li><strong>4 au 8 janvier :</strong> interdiction des rassemblements non déclarés près de 20 lycées et 15 sites universitaires parisiens (semaine de la rentrée).</li>",
+    "<li><strong>7 janvier :</strong> parution attendue du prochain Bulletin officiel hebdomadaire.</li>",
+    "<li><strong>13 au 31 janvier :</strong> Mondial masculin de handball en Allemagne, équipe de France en groupe D (entrée en lice le 14 janvier).</li>",
+    "<li><strong>18 janvier :</strong> ouverture des vœux sur Parcoursup (jusqu'au 11 mars 2027).</li>",
+    "<li><strong>1er février :</strong> clôture du mercato d'hiver (19 h 59 en France).</li>"
+  ],
+  "meteo": [
+    "<li>Aujourd'hui (vendredi 1er janvier) à Nantes : tempête Éric, averses et vents violents (rafales possibles de 110 à 120 km/h en Loire-Atlantique), 3 à 12 °C, précipitations probables à 85 %.</li>",
+    "<li>Demain (samedi 2 janvier) à Nantes : éclaircies et quelques averses résiduelles, 0 à 9 °C, pluie probable à 55 %, vent nettement plus faible.</li>"
+  ],
+  "veillePedagogique": "",
+  "onglets": {
+    "tab-general": {
+      "articles": [
+        {
+          "titre": "La France bascule en 2027 : Macron reconnaît n'avoir « pas tout réussi » en dix ans",
+          "url": "https://www.20minutes.fr/societe/4272842-20261231-direct-nouvel-an-derniers-voeux-macron-important-dispositif-securite-place",
+          "resume": "Pour ses derniers vœux de président, Emmanuel Macron a reconnu n'avoir « pas tout réussi » et appelé à l'unité nationale à dix-sept jours du premier tour de la présidentielle. Il a promis de protéger le scrutin contre les ingérences étrangères, affirmant que « le vote est un acte de résistance ». Un dispositif de sécurité important était déployé pour les festivités.",
+          "source": "20 Minutes — 01/01/2027"
+        },
+        {
+          "titre": "Le monde accueille 2027 entre espoir et incertitudes",
+          "url": "https://information.tv5monde.com/international/derniers-developpements-le-monde-accueille-2027-cuba-en-alerte-marees-humaines-rio-et-paris-2850924",
+          "resume": "Le passage à la nouvelle année a réuni une foule monstre sur la plage de Copacabana à Rio (2,5 millions de personnes attendues) et sur les Champs-Élysées à Paris. Le cessez-le-feu temporaire de 48 heures entre la Russie et l'Ukraine semblait globalement respecté, tandis que Cuba restait en alerte après les frappes américaines de fin décembre. L'année 2026 s'est refermée sur les conflits, les ravages climatiques et les craintes liées à l'IA.",
+          "source": "TV5MONDE (AFP) — 01/01/2027"
+        },
+        {
+          "titre": "La tempête Éric traverse la France ce 1er janvier, plus de 60 départements en vigilance orange",
+          "url": "https://www.tf1info.fr/meteo/en-direct-tempete-eric-intemperies-perturbations-meteo-vigilance-orange-vent-pluie-inondation-2485696.html",
+          "resume": "La tempête Éric balaye une grande moitié nord du pays et le Sud-Ouest, avec des rafales jusqu'à 130 km/h et 70 à 100 mm de pluie attendus par endroits. Des restrictions de circulation concernent les véhicules lourds (vitesse abaissée de 20 km/h, dépassements interdits de 6 h à 14 h). Le Premier ministre a appelé à « la plus grande prudence » lors des retours de réveillon.",
+          "source": "TF1 Info — 01/01/2027"
+        },
+        {
+          "titre": "Budget : la réduction d'impôt pour frais de scolarité disparaît au 1er janvier 2027",
+          "url": "https://www.20minutes.fr/societe/4272826-20261230-budget-reduction-impot-frais-scolarite-disparait-1er-janvier-2027",
+          "resume": "Plus de quatre millions de foyers perdent le bénéfice de la réduction d'impôt pour frais de scolarité, mesure retenue dans le budget 2027 adopté via le 49.3. Familles de France dénonce une décision jugée contradictoire avec les objectifs affichés de soutien à la scolarisation. Cette suppression s'applique aux enfants scolarisés dans le privé comme aux étudiants.",
+          "source": "20 Minutes — 31/12/2026"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Tempête Éric à Nantes : article présenté dans l'onglet « Nantes et Carquefou » — <a href=\"https://metropole.nantes.fr/actualites/direct-tempete-eric-le-point-sur-la-situation-a-nantes\" target=\"_blank\" rel=\"noopener\">Lire l'article complet</a>.</p>"
+      ]
+    },
+    "tab-education": {
+      "articles": [],
+      "renvois": [
+        "<p class=\"renvoi\">Rassemblements interdits près de 20 lycées et 15 sites universitaires parisiens la semaine de la rentrée : article présenté dans l'onglet « Vie syndicale » — <a href=\"https://www.europe1.fr/societe/paris-la-prefecture-de-police-interdit-les-rassemblements-pres-de-lycees-et-sites-universitaires-des-lundi-1266865\" target=\"_blank\" rel=\"noopener\">Lire l'article complet</a>.</p>",
+        "<p class=\"renvoi\">Ce qui change en 2027 pour les lycéens et les étudiants : article présenté dans l'onglet « Orientation post-bac » — <a href=\"https://diplomeo.com/actualite-lyceens_etudiants_ce_qui_change_2027\" target=\"_blank\" rel=\"noopener\">Lire l'article complet</a>.</p>"
+      ]
+    },
+    "tab-maths": {
+      "articles": [
+        {
+          "titre": "Science en 2027 : quatre grandes avancées attendues selon Nature",
+          "url": "https://www.rts.ch/info/sciences-tech/2026/article/science-en-2027-4-grandes-avancees-attendues-selon-nature-29463411.html",
+          "resume": "Après une année 2026 marquée par les problèmes mathématiques vieux de plusieurs siècles attaqués par l'IA, dont l'hypothèse de Riemann, Nature attend des avancées comparables en physique théorique pour 2027. La revue voit aussi la médecine et l'exploration spatiale au cœur de l'agenda scientifique de l'année. Une perspective utile en classe pour parler de la révolution IA et mathématiques.",
+          "source": "RTS — 31/12/2026"
+        },
+        {
+          "titre": "En Russie, le mathématicien Azat Miftakhov poursuit ses recherches derrière les barreaux",
+          "url": "https://www.radiofrance.fr/franceinter/podcasts/l-info-de-france-inter/emprisonne-en-russie-le-mathematicien-azat-miftakhov-poursuit-ses-recherches-derriere-les-barreaux-1851690",
+          "resume": "Emprisonné depuis février 2019, ce doctorant anarchiste de 33 ans n'a pas renoncé à ses recherches mathématiques, menées avec des scientifiques français. Il a même été publié dans une revue mathématique française. Un exemple rare de persévérance scientifique en détention.",
+          "source": "France Inter — 31/12/2026"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-orientation": {
+      "articles": [
+        {
+          "titre": "2027 : ce qui change pour les lycéens et les étudiants",
+          "url": "https://diplomeo.com/actualite-lyceens_etudiants_ce_qui_change_2027",
+          "resume": "Cette synthèse publiée au premier janvier recense les changements applicables en 2027 : calendrier du bac et de Parcoursup, nouvelle licence portail santé, gratification de stage revalorisée, Erasmus au Royaume-Uni. Elle rappelle que les vœux Parcoursup s'ouvrent le 18 janvier 2027. Un bon support d'information pour les familles et les élèves de terminale.",
+          "source": "Diplomeo — 01/01/2027"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Piratage du site d'information Parcoursup : article déjà relevé hier, aucun nouveau développement ce jour.</p>"
+      ]
+    },
+    "tab-om": {
+      "articles": [
+        {
+          "titre": "Mercato OM : six Olympiens peuvent s'engager ailleurs dès ce 1er janvier",
+          "url": "https://www.footmarseille.com/170110-six-olympiens-pourront-sengager-ailleurs-des-vendredi",
+          "resume": "Six joueurs du club, en fin de contrat en juin, peuvent signer librement avec un club étranger depuis l'ouverture du mercato. La prolongation du gardien Jeffrey de Lange serait une priorité du directeur sportif Grégory Lorenzi. Amine Harit et Geoffrey Kondogbia ne seraient en revanche pas dans les plans pour une extension.",
+          "source": "Foot Marseille — 31/12/2026"
+        },
+        {
+          "titre": "Mercato OM : quatre joueurs payés 30,5 M€ que Lorenzi pourrait laisser partir",
+          "url": "https://www.dailymercato.com/news/mercato-om-quatre-joueurs-departs-lorenzi-janvier",
+          "resume": "Kondogbia, Maupay, Moumbagna et Meïté totalisent 471 minutes de jeu en Ligue 1 et pèsent sur la masse salariale. Un départ en janvier rapporterait peu en indemnité mais dégagerait plusieurs mois de salaires, dans un contexte de surveillance de la DNCG. Le cas de Bamo Meïté, sous contrat jusqu'en 2028, reste valorisable.",
+          "source": "DailyMercato — 31/12/2026"
+        },
+        {
+          "titre": "Brest-OM : la reprise de la Ligue 1 samedi à 17 h au Francis-Le Blé",
+          "url": "https://www.foot01.com/ligue1/tv-brest-om-a-quelle-heure-et-sur-quelle-chaine-333600",
+          "resume": "L'OM entame l'année 2027 par un déplacement à Brest, samedi 2 janvier à 17 h, pour le match d'ouverture de la 15e journée, diffusé sur Ligue 1+ 2. Dauphin du PSG à la trêve, Marseille reste sur cinq victoires consécutives à l'extérieur. Les deux absents annoncés sont Derek Cornelius et Ulisses Garcia, en phase de reprise.",
+          "source": "Foot01 — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-foot": {
+      "articles": [
+        {
+          "titre": "Yildiz et le PSG, l'avenir de Vinicius, l'OM… Ces gros dossiers qui vont animer le mercato d'hiver",
+          "url": "https://rmcsport.bfmtv.com/football/transferts/yildiz-et-le-psg-l-avenir-de-vinicius-l-om-ces-gros-dossiers-qui-vont-animer-le-mercato-d-hiver_AV-202612310459.html",
+          "resume": "Le mercato d'hiver ouvre ce 1er janvier et se clôturera le 1er février à 19 h 59 en France. Les principaux dossiers concernent Kenan Yildiz (Juventus) côté PSG, l'avenir de Vinicius au Real Madrid et les mouvements attendus à l'OM sous contrainte de la DNCG. La fenêtre devrait rester plus active que d'habitude pour un marché hivernal.",
+          "source": "RMC Sport — 31/12/2026"
+        },
+        {
+          "titre": "Mercato d'hiver 2027 : les dix dossiers chauds à suivre en janvier",
+          "url": "https://www.eurosport.fr/football/transferts/2026-2027/transferts-mercato-dhiver-2027-les-10-dossiers-chauds-a-suivre-en-janvier-endrick-yildiz-chevalier-hojbjerg-psg-om-ol-arsenal_sto23368067/story.shtml",
+          "resume": "Endrick, Yildiz, Chevalier ou Højbjerg figurent parmi les transferts potentiels majeurs de ce mercato d'hiver. Le PSG y est présent sur plusieurs fronts tandis que l'OL espère récupérer une vingtaine de millions d'euros pour Ernest Nuamah. Manchester United, en difficulté, piste Jean-Philippe Mateta et d'autres renforts offensifs.",
+          "source": "Eurosport — 31/12/2026"
+        },
+        {
+          "titre": "Reprise de la Ligue 1 : cinq questions avant la 15e journée",
+          "url": "https://www.befoot.net/reprise-de-la-ligue-1-cinq-questions/",
+          "resume": "La Ligue 1 reprend samedi 2 janvier avec Brest-OM à 17 h et Lens-PSG en clôture dimanche. Le PSG aborde l'année avec neuf points d'avance sur Marseille, et huit clubs se tiennent en quatre points entre la 3e et la 10e place. Le Havre ferme la marche avec 8 points.",
+          "source": "BeFoot — 01/01/2027"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Brest-OM : article présenté dans l'onglet « OM » — <a href=\"https://www.foot01.com/ligue1/tv-brest-om-a-quelle-heure-et-sur-quelle-chaine-333600\" target=\"_blank\" rel=\"noopener\">Lire l'article complet</a>.</p>"
+      ]
+    },
+    "tab-sportfr": {
+      "articles": [
+        {
+          "titre": "Mondial de handball : la France privée de Hugo Descat, Fabregas opérationnel",
+          "url": "https://www.fussballnationalmannschaft.net/handball-wm-2027-frankreich-kader-mem-descat-gruppe-123362292.html",
+          "resume": "Le gauche Hugo Descat, stoppé par une thrombose, devrait manquer le Mondial allemand (13-31 janvier), tandis que le capitaine Ludovic Fabregas figure malgré une opération du coude dans la liste de 20 joueurs. L'équipe de Dika Mem entame sa préparation le 2 janvier. La France, nation record, vise un retour sur le podium après le bronze de 2025. (Source germanophone.)",
+          "source": "Fussballnationalmannschaft.net — 31/12/2026"
+        },
+        {
+          "titre": "Handball : le Mondial 2027 en Allemagne, la France en groupe D, qui peut arrêter le Danemark ?",
+          "url": "https://www.flashscore.com/news/handball-world-championship-can-anyone-stop-denmark-all-you-need-to-know-about-the-2027-handball-world-cup-in-germany/pljRNIBD/",
+          "resume": "Le tournoi réunit 32 nations dans six villes allemandes du 13 au 31 janvier 2027, avec le Danemark en chasse d'un cinquième titre consécutif. La France, six fois championne, évolue en groupe D avec notamment le Koweït pour entrée en lice le 14 janvier. Un panorama complet du format, des groupes et des diffuseurs. (Source anglophone.)",
+          "source": "Flashscore — 31/12/2026"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-insolite": {
+      "articles": [
+        {
+          "titre": "Nouvel An : neuf rituels insolites célébrés aux quatre coins du monde",
+          "url": "https://www.timefrance.fr/societe/nouvel-an-9-rituels-insolites-celebres-aux-quatre-coins-du-monde/",
+          "resume": "Au Canada, la tradition du « Polar Bear Swim » pousse des centaines de courageux à se jeter dans des eaux glaciales chaque 1er janvier. En Espagne, il faut avaler douze grains de raisin aux douze coups de minuit. D'autres pays misent sur les couleurs des sous-vêtements ou les assiettes cassées pour attirer la chance.",
+          "source": "Time France — 31/12/2026"
+        },
+        {
+          "titre": "2026 : dix histoires qui ont fait sourire (ou sourciller)",
+          "url": "https://ici.radio-canada.ca/en-bref/90-18280/info-nouvelles-insolites-viral-retrospective-2026",
+          "resume": "Un buffle bangladais au toupet ressemblant au président américain, baptisé Trump, a évité l'abattoir grâce à sa célébrité sur internet. Le pape Léon XIV a cité le mage Gandalf dans un discours. Une sélection de dix faits étonnants ou amusants de l'année écoulée.",
+          "source": "Radio-Canada — 31/12/2026"
+        },
+        {
+          "titre": "Au Japon, ils prennent l'avion pour voir le premier lever de soleil de 2027… et reviennent au même endroit",
+          "url": "https://blog.e-lostbag.com/au-japon-un-vol-special-pour-voir-le-premier-soleil-de-2027/",
+          "resume": "Des centaines de passagers ont embarqué dès 4 heures du matin sur un vol spécial au départ de Tokyo-Haneda pour contempler le premier lever de soleil de l'année. La tradition japonaise de contemplation du premier soleil se prolonge ici d'un aller-retour au point de départ. Le vol revient exactement là où il a décollé.",
+          "source": "E-lostbag (source Le Figaro) — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-syndicat": {
+      "articles": [
+        {
+          "titre": "Paris : la préfecture de police interdit les rassemblements près de 20 lycées et 15 sites universitaires dès lundi",
+          "url": "https://www.europe1.fr/societe/paris-la-prefecture-de-police-interdit-les-rassemblements-pres-de-lycees-et-sites-universitaires-des-lundi-1266865",
+          "resume": "Deux arrêtés publiés le 31 décembre interdisent tout rassemblement non déclaré à proximité de 20 lycées et 15 sites universitaires parisiens du 4 au 8 janvier, semaine de la rentrée. La préfecture invoque les blocages persistants du mouvement lycéen et étudiant né fin septembre, ainsi que le risque de perturbation des examens. Les arrêtés similaires de novembre et décembre, contestés par l'Unef, l'USL et Sud éducation, avaient été suspendus par le tribunal administratif de Paris.",
+          "source": "Europe 1 (AFP) — 31/12/2026"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-local": {
+      "articles": [
+        {
+          "titre": "Tempête Éric : le point sur la situation à Nantes",
+          "url": "https://metropole.nantes.fr/actualites/direct-tempete-eric-le-point-sur-la-situation-a-nantes",
+          "resume": "La métropole suit en direct les conséquences de la tempête Éric, après la fermeture des 30 parcs et squares nantais annoncée jeudi. La préfecture de Loire-Atlantique met en garde contre des perturbations importantes des déplacements et envisage des restrictions de circulation sur les ponts de Saint-Nazaire et de Cheviré. Les habitants sont appelés à la plus grande prudence et à limiter leurs déplacements.",
+          "source": "Nantes Métropole — 01/01/2027"
+        },
+        {
+          "titre": "Nantes : 12 000 trains Aléop supplémentaires prévus dès 2027",
+          "url": "https://presseagence.fr/nantes-reseau-aleop-la-region-injecte-12-000-trains-regionaux-supplementaires-dici-2027/",
+          "resume": "La Région Pays de la Loire annonce 12 000 trains de plus sur le réseau Aléop d'ici 2027 pour absorber la forte hausse de fréquentation autour de Nantes. L'exploitation passera à 622 rames quotidiennes à la rentrée 2027, contre 583 prévues en 2026. Un renforcement destiné notamment aux liaisons périurbaines.",
+          "source": "Presse Agence — 31/12/2026"
+        },
+        {
+          "titre": "Carquefou : les ateliers « Mon espace santé » reprennent au CCAS en janvier",
+          "url": "https://infos-media-nantes.fr/carquefou-mon-espace-sante-janvier-2027/",
+          "resume": "Le centre communal d'action sociale de Carquefou accompagnera les habitants dans la prise en main de ce carnet de santé numérique. Un premier atelier gratuit est prévu le vendredi 22 janvier de 14 h à 16 h, 18 rue Jules Verne, avec un second rendez-vous le 5 février. Inscriptions au 02 28 22 20 20.",
+          "source": "Infos Média Nantes — 31/12/2026"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Tempête Éric au niveau national : article présenté dans l'onglet « Actualités générales » — <a href=\"https://www.tf1info.fr/meteo/en-direct-tempete-eric-intemperies-perturbations-meteo-vigilance-orange-vent-pluie-inondation-2485696.html\" target=\"_blank\" rel=\"noopener\">Lire l'article complet</a>.</p>"
+      ]
+    }
+  }
+}
