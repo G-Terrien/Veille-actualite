@@ -1,7 +1,7 @@
 name: Garde-fou veille quotidienne
 on:
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '23 11 * * *'
   workflow_dispatch:
 
 permissions:

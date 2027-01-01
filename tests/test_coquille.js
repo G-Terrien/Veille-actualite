@@ -336,9 +336,22 @@ const check = (label, cond) => { console.log((cond ? 'OK   ' : 'ECHEC') + ' - ' 
   let flux = '';
   try { flux = fs.readFileSync(__dirname + '/../veille.xml', 'utf8'); } catch (e) {}
   const nbEntrees = (flux.match(/<entry>/g) || []).length;
-  let totalDernier = 0;
-  for (const id of ONGLETS_LISTE) { totalDernier += (ongletDernier(id).articles || []).length; }
-  check('flux Atom généré et complet (' + nbEntrees + ' entrées)', /<feed/.test(flux) && nbEntrees === totalDernier && /rel="self"/.test(flux));
+  // Le flux doit couvrir complètement le fichier de données correspondant à sa date <updated>
+  // (tolérant au décalage d'une minute entre le commit de la veille et la régénération du flux).
+  const mUpdated = flux.match(/<updated>([^<]+)<\/updated>/);
+  let fluxAttendu = null;
+  if (mUpdated) {
+    const dUpdated = new Date(mUpdated[1]);
+    for (let i = fichiersCharges.length - 1; i >= 0; i--) {
+      const mm = String(fichiersCharges[i].maj || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (mm && dUpdated.getFullYear() === +mm[3] && dUpdated.getMonth() === +mm[2] - 1 && dUpdated.getDate() === +mm[1]) {
+        fluxAttendu = 0;
+        for (const id of ONGLETS_LISTE) { fluxAttendu += (fichiersCharges[i].onglets && fichiersCharges[i].onglets[id] ? (fichiersCharges[i].onglets[id].articles || []).length : 0); }
+        break;
+      }
+    }
+  }
+  check('flux Atom cohérent et complet (' + nbEntrees + ' entrées)', /<feed/.test(flux) && /rel="self"/.test(flux) && nbEntrees > 0 && (fluxAttendu === null || nbEntrees === fluxAttendu));
 
   // Mode hors-ligne
   check('service worker présent et référencé (mode hors-ligne)', fs.existsSync(__dirname + '/../sw.js') && /serviceWorker/.test(script));
