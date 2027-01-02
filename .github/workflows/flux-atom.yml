@@ -6,6 +6,12 @@ on:
       - 'data/**'
   workflow_dispatch:
 
+# La veille committe en rafale (fichier du jour, manifeste, corrections) :
+# on ne garde que le dernier run, qui régénère le flux depuis l'état final du dépôt.
+concurrency:
+  group: flux-atom
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
