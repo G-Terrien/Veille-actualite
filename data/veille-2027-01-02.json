@@ -1,0 +1,225 @@
+{
+  "maj": "02/01/2027 06:50",
+  "titre": "À la une — samedi 2 janvier 2027",
+  "aLaUne": "<h3 class=\"alerte-titre\">Alertes</h3><ul><li><span class=\"alerte-mot\">Alerte — Parcoursup :</span> le pirate 0xRuby revendique plus de deux millions d’enregistrements ; le ministère assure que les données des candidats sont épargnées. <a href=\"https://entrevue.fr/sciences-tech/cybersecurite/parcoursup-pirate-une-nouvelle-fois-plus-de-deux-millions-denregistrements/\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"alerte-mot\">Alerte — Décret :</span> un décret d’harmonisation des frais de scolarisation entre communes est en préparation. <a href=\"https://www.politiquematin.fr/frais-scolarisation-communes-decret-senat-09519\" target=\"_blank\" rel=\"noopener\">Lire.</a></li></ul><ul><li><span class=\"theme\">Général :</span> tempête Éric : 550 000 foyers privés d’électricité. <a href=\"https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/au-moins-deux-blesses-graves-des-foyers-prives-d-electricite-des-trains-a-l-arret-les-premiers-degats-et-consequences-de-la-tempete-eric-dans-l-hexagone_8352473.html\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Monde :</span> les États-Unis et Israël bombardent l’Iran, Téhéran réplique. <a href=\"https://www.france24.com/fr/moyen-orient/20270102-%F0%9F%94%B4-en-direct-etats-unis-israel-frappent-nouveau-iran-donald-trump-eisenkot-hezbollah\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Maths et sciences :</span> le désarroi des mathématiciens face à l’IA. <a href=\"https://www.lyoncapitale.fr/les-grandes-gueules/les-grandes-gueules-etienne-ghys-mathematicien\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Orientation :</span> calendrier Parcoursup 2027, vœux du 18/01 au 11/03. <a href=\"https://foxup.school/fr/parcoursup/calendrier-2027/\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">OM :</span> mercato hivernal ouvert, l’OM retrouve de la marge. <a href=\"https://www.footballclubdemarseille.fr/om-actualites/mercato-hivernal-om-un-peu-plus-de-marge-apres-un-ete-sans-recrue.html\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Sport français :</span> préparation du Mondial de handball, la Tunisie en France le 3 janvier. <a href=\"https://www.lapresse.tn/2027/01/01/hand-lequipe-nationale-part-en-france-le-3-janvier-quel-profil-et-quels-choix/\" target=\"_blank\" rel=\"noopener\">Lire.</a></li><li><span class=\"theme\">Nantes :</span> pont de Cheviré rouvert, 5 500 foyers privés d’électricité en Loire-Atlantique. <a href=\"https://www.ici.fr/pays-de-la-loire/loire-atlantique-44/direct-tempete-eric-le-pont-de-chevire-a-nantes-ferme-risque-eleve-de-fermeture-pour-celui-de-saint-nazaire-3024952\" target=\"_blank\" rel=\"noopener\">Lire.</a></li></ul>",
+  "echeances": [
+    "<li><strong>02/01 :</strong> Brest-OM ouvre la 15e journée de Ligue 1 (17 h, Francis-Le Blé) ; Lens-PSG en clôture dimanche.</li>",
+    "<li><strong>04/01 :</strong> reprise des cours pour les élèves après les vacances de Noël.</li>",
+    "<li><strong>07/01 :</strong> prochain Bulletin officiel hebdomadaire attendu.</li>",
+    "<li><strong>13-31/01 :</strong> Mondial de handball en Allemagne ; les Bleus entrent en lice le 14/01 contre le Koweït.</li>",
+    "<li><strong>18/01 :</strong> ouverture des vœux Parcoursup (jusqu’au 11/03/2027).</li>",
+    "<li><strong>01/02 :</strong> clôture du mercato d’hiver (19 h 59).</li>"
+  ],
+  "meteo": [
+    "<li>Aujourd’hui (02/01) à Nantes : éclaircies et averses, minimale 0 °C, maximale 9 °C, pluie probable (80 %), vent faible.</li>",
+    "<li>Demain (03/01) à Nantes : ciel plutôt ensoleillé, minimale 1 °C, maximale 9 °C, averses possibles (58 %), vent 6 à 9 km/h.</li>"
+  ],
+  "veillePedagogique": "",
+  "onglets": {
+    "tab-general": {
+      "articles": [
+        {
+          "titre": "Tempête Éric : 550 000 foyers privés d’électricité, vigilance rouge en Gironde et Landes",
+          "url": "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/au-moins-deux-blesses-graves-des-foyers-prives-d-electricite-des-trains-a-l-arret-les-premiers-degats-et-consequences-de-la-tempete-eric-dans-l-hexagone_8352473.html",
+          "resume": "La tempête Éric a traversé la France le 1er janvier avec des rafales atteignant 140 km/h. Enedis a recensé jusqu’à 550 000 foyers sans électricité, surtout dans la moitié nord du pays. La Gironde et les Landes ont été placées en vigilance rouge pluie-inondation et le trafic ferroviaire fortement perturbé.",
+          "source": "franceinfo — 01/01/2027"
+        },
+        {
+          "titre": "Les États-Unis et Israël lancent de nouveaux bombardements massifs contre l’Iran",
+          "url": "https://www.france24.com/fr/moyen-orient/20270102-%F0%9F%94%B4-en-direct-etats-unis-israel-frappent-nouveau-iran-donald-trump-eisenkot-hezbollah",
+          "resume": "Les États-Unis et Israël ont lancé tôt samedi 2 janvier une série de frappes contre l’Iran, qualifiée par Donald Trump d’attaque « rarement vue dans l’ère militaire moderne ». Les frappes viseraient les Gardiens de la révolution ainsi que les capacités nucléaires et balistiques ; Téhéran a répliqué.",
+          "source": "France 24 — 02/01/2027"
+        },
+        {
+          "titre": "Montataire : 36 blessés, dont six graves, après l’explosion d’un feu de joie du Nouvel An",
+          "url": "https://www.ici.fr/hauts-de-france/oise-60/montataire/oise-une-vingtaine-de-blesses-a-montataire-apres-l-allumage-d-un-feu-de-joie-du-nouvel-an-2664574",
+          "resume": "Une explosion est survenue peu avant minuit à Montataire (Oise) lors de l’allumage d’un feu de joie traditionnel. Le bilan est de 36 blessés, dont six grièvement ; aucun pronostic vital n’est engagé selon la préfecture.",
+          "source": "ICI — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-education": {
+      "articles": [
+        {
+          "titre": "Frais de scolarisation entre communes : le gouvernement prépare un décret d’harmonisation",
+          "url": "https://www.politiquematin.fr/frais-scolarisation-communes-decret-senat-09519",
+          "resume": "Dans une réponse au Sénat publiée le 31 décembre, le ministère de l’Éducation nationale confirme la préparation d’un décret pour harmoniser le calcul des frais de scolarisation facturés entre communes. Les charges retenues diffèrent aujourd’hui fortement d’une collectivité à l’autre.",
+          "source": "Politique Matin — 31/12/2026"
+        },
+        {
+          "titre": "Étudiants étrangers : maintien des restrictions sur les exonérations de frais d’inscription",
+          "url": "https://www.politiquematin.fr/etudiants-etrangers-exonerations-droits-inscription-senat-09264",
+          "resume": "Le ministère de l’Enseignement supérieur refuse de revenir sur le décret de mai 2026 encadrant les exonérations de droits d’inscription des étudiants étrangers. Le plafond passera de 30 % à 25 % à la rentrée 2027.",
+          "source": "Politique Matin — 31/12/2026"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Piratage du site d’information Parcoursup : article présenté dans l’onglet « Orientation post-bac » — <a href=\"https://entrevue.fr/sciences-tech/cybersecurite/parcoursup-pirate-une-nouvelle-fois-plus-de-deux-millions-denregistrements/\" target=\"_blank\" rel=\"noopener\">Lire l’article complet</a></p>"
+      ]
+    },
+    "tab-maths": {
+      "articles": [
+        {
+          "titre": "« Jusqu’à ce que tous les problèmes de maths soient résolus » : le tableau de bord des copies rendues par l’IA en 2026",
+          "url": "https://www.numerama.com/tech/2409627-jusqua-ce-que-tous-les-problemes-de-maths-soient-resolus-un-tableau-de-bord-recense-les-copies-rendues-par-lia-en-2026-les-humains-ont-une-montagne-de-corrections-pour-2027.html",
+          "resume": "Un tableau de bord recense les copies de problèmes mathématiques rendues par les systèmes d’intelligence artificielle en 2026. Les humains conservent une « montagne de corrections » à valider pour 2027. Les débats sur la validité des preuves assistées par IA se poursuivent.",
+          "source": "Numerama — 01/01/2027"
+        },
+        {
+          "titre": "Étienne Ghys : « Parmi les mathématiciens, l’arrivée de l’IA suscite un grand désarroi »",
+          "url": "https://www.lyoncapitale.fr/les-grandes-gueules/les-grandes-gueules-etienne-ghys-mathematicien",
+          "resume": "Le mathématicien Étienne Ghys, secrétaire perpétuel de l’Académie des sciences, estime que l’intelligence artificielle provoque « un grand désarroi » dans la communauté mathématique. Il revient sur les preuves annoncées par l’IA et leurs conséquences pour la recherche et l’enseignement.",
+          "source": "Lyon Capitale — 01/01/2027"
+        },
+        {
+          "titre": "Les neuf grandes énigmes pour la science en 2027",
+          "url": "https://legrandcontinent.eu/fr/2027/01/01/les-neuf-grandes-enigmes-pour-la-science-en-2027/",
+          "resume": "Le Grand Continent recense neuf énigmes qui occuperont la science en 2027, de l’arithmétique à la physique théorique. Les milliers de pages d’arguments publiées depuis novembre sur des problèmes séculaires y occupent une place de choix.",
+          "source": "Le Grand Continent — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-orientation": {
+      "articles": [
+        {
+          "titre": "Parcoursup piraté une nouvelle fois : plus de deux millions d’enregistrements revendiqués",
+          "url": "https://entrevue.fr/sciences-tech/cybersecurite/parcoursup-pirate-une-nouvelle-fois-plus-de-deux-millions-denregistrements/",
+          "resume": "Le pirate connu sous le pseudonyme 0xRuby affirme avoir pénétré les systèmes de la plateforme nationale d’orientation. Le ministère assure que le site d’information atteint est distinct de la plateforme de vœux et que les données personnelles des candidats ne sont pas concernées.",
+          "source": "EntreVue — 01/01/2027"
+        },
+        {
+          "titre": "Calendrier Parcoursup 2027 : vœux du 18 janvier au 11 mars",
+          "url": "https://foxup.school/fr/parcoursup/calendrier-2027/",
+          "resume": "Le calendrier officiel de la campagne 2027 est confirmé : saisie des vœux du 18 janvier au 11 mars 2027. Les étapes suivantes (fiche Avenir, réponses des formations, phase complémentaire) s’échelonnent jusqu’aux résultats du 1er juin.",
+          "source": "FoxUp — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-om": {
+      "articles": [
+        {
+          "titre": "Mercato hivernal : l’OM retrouve une marge après un été sans recrue",
+          "url": "https://www.footballclubdemarseille.fr/om-actualites/mercato-hivernal-om-un-peu-plus-de-marge-apres-un-ete-sans-recrue.html",
+          "resume": "Après une intersaison 2026 sans aucune arrivée, l’OM dispose à nouveau d’une marge de manœuvre pour le mercato d’hiver. La direction reste toutefois contrainte par les engagements pris devant la DNCG.",
+          "source": "Football Club de Marseille — 01/01/2027"
+        },
+        {
+          "titre": "OM : Emerson retenu, trois renforts espérés",
+          "url": "https://www.lephoceen.fr/infos-om/mercato/emerson-retenu-trois-renforts-esperees-240692",
+          "resume": "Les blessures d’Emerson Palmieri et d’Ulisses Garcia incitent le staff marseillais à la prudence. Alexi Koum, convoité par Le Havre sous forme de prêt, est provisoirement retenu ; le club espère trois renforts cet hiver.",
+          "source": "Le Phocéen — 01/01/2027"
+        },
+        {
+          "titre": "OM : le mercato d’hiver s’ouvre, le débat porte sur le poste à renforcer",
+          "url": "https://www.butfootballclub.fr/1725982-om-mercato-hiver-poste-renforcer-debat/",
+          "resume": "Le mercato d’hiver s’est ouvert le 1er janvier et se clôturera le 1er février à 19 h 59. À Marseille, le débat porte sur le poste à renforcer en priorité.",
+          "source": "But Football Club — 01/01/2027"
+        },
+        {
+          "titre": "Mercato OM : les prétendants d’un défenseur du RB Leipzig",
+          "url": "https://www.footmarseille.com/170180-lom-parmi-les-pretendants-dun-defenseur-du-rb-leipzig",
+          "resume": "L’OM figure parmi les prétendants du défenseur Abdoul Koné, du RB Leipzig. Le Paris FC et Al-Ittihad, dotés de plus de moyens financiers, pèsent aussi sur le dossier.",
+          "source": "Foot Marseille — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-foot": {
+      "articles": [
+        {
+          "titre": "Premier League : Leeds corrige Everton (3-1) et s’installe provisoirement à la 4e place",
+          "url": "https://rmcsport.bfmtv.com/football/premier-league/la-sensation-se-poursuit-en-premier-league-leeds-corrige-everton-et-s-affirme-dans-la-course-au-podium_AN-202701010374.html",
+          "resume": "Leeds United a battu Everton (3-1) vendredi à Elland Road en ouverture de la 19e journée de Premier League. Les Whites prennent provisoirement la quatrième place du classement.",
+          "source": "RMC Sport — 02/01/2027"
+        },
+        {
+          "titre": "Liga : Lamine Yamal disponible pour le derby à Espanyol",
+          "url": "https://www.fcbarcelona.com/en/news/4630063/hansi-flick-eric-joan-and-lamine-yamal-are-available-for-the-derby",
+          "resume": "Hansi Flick a confirmé que Lamine Yamal est disponible pour le derby de Catalogne à Espanyol, premier match du Barça en 2027. De retour de blessure, l’attaquant pourrait débuter la rencontre.",
+          "source": "Site du FC Barcelone — 01/01/2027"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Mercato hivernal de l’OM : article présenté dans l’onglet « OM » — <a href=\"https://www.footballclubdemarseille.fr/om-actualites/mercato-hivernal-om-un-peu-plus-de-marge-apres-un-ete-sans-recrue.html\" target=\"_blank\" rel=\"noopener\">Lire l’article complet</a></p>"
+      ]
+    },
+    "tab-sportfr": {
+      "articles": [
+        {
+          "titre": "FFHandball : vœux pour 2027 à quelques jours du Mondial en Allemagne",
+          "url": "https://www.ffhandball.fr/actualite/lactualite-federale/voeux2027/",
+          "resume": "La Fédération française de handball adresse ses vœux pour l’année 2027 à quelques jours du championnat du monde masculin en Allemagne (13-31 janvier). Les Bleus entreront en lice le 14 janvier contre le Koweït.",
+          "source": "FFHandball — 01/01/2027"
+        },
+        {
+          "titre": "Handball : la Tunisie en France le 3 janvier pour terminer sa préparation avant le Mondial",
+          "url": "https://www.lapresse.tn/2027/01/01/hand-lequipe-nationale-part-en-france-le-3-janvier-quel-profil-et-quels-choix/",
+          "resume": "La sélection tunisienne rejoindra la France le 3 janvier pour un match amical dans la région de Chartres. C’est la dernière étape de préparation au Mondial pour les deux équipes.",
+          "source": "La Presse de Tunisie — 01/01/2027"
+        },
+        {
+          "titre": "Monfils, Manaudou, Lloris, Batum… : les grands noms du sport français qui ont pris leur retraite en 2026",
+          "url": "https://rmcsport.bfmtv.com/jeux-olympiques/monfils-manaudou-lloris-batum-ces-grands-noms-du-sport-francais-qui-ont-pris-leur-retraite-en-2026_AN-202701010228.html",
+          "resume": "De nombreux grands noms du sport français ont raccroché en 2026, de Gaël Monfils à Laure Manaudou en passant par Hugo Lloris et Batum. RMC Sport revient sur ces départs qui marquent l’entrée dans un cycle nouveau.",
+          "source": "RMC Sport — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-insolite": {
+      "articles": [
+        {
+          "titre": "Une journaliste bousculée par une vache en plein direct",
+          "url": "https://viralmag.fr/journaliste-bousculee-par-une-vache-en-direct/",
+          "resume": "Une journaliste a été bousculée par une vache pendant un reportage en direct dans un décor digne de Sur la route de Madison. La séquence a rapidement become virale.",
+          "source": "Viralmag — 01/01/2027"
+        },
+        {
+          "titre": "Il commande un soda au drive puis lance un alligator vivant par la fenêtre",
+          "url": "https://www.letribunaldunet.fr/insolite/alligator-vivant-lance-fenetre-drive-fast-food-floride-juge.html",
+          "resume": "En Floride, un client d’un drive a lancé un alligator vivant par la fenêtre après sa commande. Le juge, qui n’avait « jamais vu ça » en 25 ans de carrière, lui a interdit de posséder tout animal, à l’exception du chien familial.",
+          "source": "Le Tribunal du Net — 01/01/2027"
+        },
+        {
+          "titre": "Escargots de Bourgogne : un mot sur l’étiquette que presque tout le monde comprend de travers",
+          "url": "https://www.letribunaldunet.fr/insolite/escargot-de-bourgogne-origine-vrai-faux.html",
+          "resume": "L’étiquette « escargots de Bourgogne » est presque toujours comprise de travers. L’animal dans l’assiette a probablement un passé bien plus voyageur que la légende de table ne le suggère.",
+          "source": "Le Tribunal du Net — 01/01/2027"
+        }
+      ],
+      "renvois": []
+    },
+    "tab-syndicat": {
+      "articles": [],
+      "renvois": []
+    },
+    "tab-local": {
+      "articles": [
+        {
+          "titre": "Tempête Éric : pont de Cheviré rouvert, jusqu’à 5 500 foyers privés d’électricité en Loire-Atlantique",
+          "url": "https://www.ici.fr/pays-de-la-loire/loire-atlantique-44/direct-tempete-eric-le-pont-de-chevire-a-nantes-ferme-risque-eleve-de-fermeture-pour-celui-de-saint-nazaire-3024952",
+          "resume": "Le pont de Cheviré, fermé en raison des rafales, a rouvert à 16 h 30 ; celui de Saint-Nazaire reste sous surveillance. Jusqu’à 5 500 foyers ont été privés d’électricité en Loire-Atlantique et une rafale à 132 km/h a été enregistrée à la pointe de Chemoulin.",
+          "source": "ICI — 01/01/2027"
+        },
+        {
+          "titre": "Nantes : après la tempête, les poubelles attendront samedi, les parcs peut-être lundi",
+          "url": "https://www.actu44.fr/tempete-eric-a-nantes-les-poubelles-attendront-samedi-les-parcs-peut-etre-lundi/",
+          "resume": "Nantes Métropole demande aux habitants d’attendre samedi pour sortir leurs bacs et de les garder à l’abri du vent d’ici là. Les parcs municipaux pourraient rouvrir lundi.",
+          "source": "Actu44 — 01/01/2027"
+        },
+        {
+          "titre": "Nantes : plusieurs voitures ont brûlé pendant la nuit du Nouvel An",
+          "url": "https://infos-media-nantes.fr/nantes-voitures-brulees-nuit-reveillon-1er-janvier-2027/",
+          "resume": "Plusieurs voitures ont brûlé pendant la nuit du réveillon à Nantes. Les dépanneurs étaient déjà au travail au lever du jour.",
+          "source": "Infos Média Nantes — 01/01/2027"
+        }
+      ],
+      "renvois": [
+        "<p class=\"renvoi\">Tempête Éric (bilan national) : article présenté dans l’onglet « Actualités générales » — <a href=\"https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/au-moins-deux-blesses-graves-des-foyers-prives-d-electricite-des-trains-a-l-arret-les-premiers-degats-et-consequences-de-la-tempete-eric-dans-l-hexagone_8352473.html\" target=\"_blank\" rel=\"noopener\">Lire l’article complet</a></p>"
+      ]
+    }
+  }
+}
