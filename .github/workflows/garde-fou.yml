@@ -27,6 +27,31 @@ jobs:
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Flux Atom à jour ? (veille.xml couvre le dernier fichier de données)
+        id: flux
+        if: steps.verif.outputs.present == 'true'
+        run: node scripts/verifier-flux.js && echo "frais=true" >> "$GITHUB_OUTPUT"
+      - name: Ouvrir une issue si le flux Atom est périmé
+        if: steps.flux.outputs.frais != 'true' && steps.verif.outputs.present == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const titre = "Flux Atom périmé";
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open'
+            });
+            if (issues.data.some(i => i.title === titre)) {
+              core.info('Une issue est déjà ouverte, pas de doublon.');
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: titre,
+              body: "veille.xml ne couvre pas le dernier fichier de données : le workflow « Flux Atom » n'a probablement pas régénéré le flux après le commit de la veille.\n\nReprise : dans l'onglet Actions, lancer « Flux Atom » (Run workflow), ou exécuter localement `node scripts/generer-rss.js` puis committer."
+            });
       - name: Ouvrir une issue si la veille n'a pas tourné
         if: steps.verif.outputs.present == 'false'
         uses: actions/github-script@v7
