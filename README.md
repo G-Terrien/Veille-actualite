@@ -22,14 +22,17 @@ La page est une coquille statique pilotée par données :
 | veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré automatiquement à chaque commit touchant data/ |
 | scripts/generer-rss.js | Génération du flux Atom : node scripts/generer-rss.js |
 | scripts/verifier-flux.js | Vérification de fraîcheur du flux Atom (utilisée par le garde-fou) : node scripts/verifier-flux.js |
-| .github/workflows/ | CI (tests de la page et du workflow + validation à chaque push), flux Atom régénéré à chaque commit de données, garde-fou quotidien (issue si aucun commit du jour, 12 h 23 heure de Paris en hiver, minute creuse pour limiter les retards du planificateur GitHub), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
-| workflow/ | Implémentation prête mais **non déployée** de la veille en workflow Mistral (bloquée : les déploiements gérés exigent le pay-as-you-go) ; conservée comme modèle d'une future migration |
+| .github/workflows/ | veille quotidienne (cron 4 h 15 UTC, script action/veille.py, un seul commit avec les trois fichiers), CI (tests de la page et du workflow + validation à chaque push), flux Atom régénéré à chaque commit de données, garde-fou quotidien (issue si aucun commit du jour ou flux périmé, 12 h 23 heure de Paris en hiver, minute creuse), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
+| action/ | Script Python de la veille exécuté chaque matin par le workflow GitHub Actions « Veille quotidienne » : recherche web et résumés via l'API Mistral (clé dans un secret GitHub, jamais dans le dépôt), détection de nouveautés, validation, écriture des trois fichiers |
+| workflow/ | Implémentation prête mais **non déployée** de la veille en workflow Mistral (bloquée : les déploiements gérés exigent le pay-as-you-go) ; conservée comme modèle |
 | tests/test_workflow.py | Tests de la logique pure du workflow : python3 tests/test_workflow.py |
+| tests/test_action.py | Tests de la logique pure du script GitHub Actions : python3 tests/test_action.py |
 | robots.txt | Anti-indexation |
 
 ## Fonctionnement quotidien
 
-1. 6 h 30 (heure de Paris) : la tâche planifiée Vibe « Veille informationnelle quotidienne » recherche les actualités (dix thèmes + veille pédagogique), détecte les nouveautés via etat.txt, écrit data/veille-AAAA-MM-JJ.json, met à jour le manifeste et l'état. La procédure complète est documentée dans docs/tache-quotidienne.md.
+1. Le workflow GitHub Actions « Veille quotidienne » (cron 4 h 15 UTC, soit 5 h 15 à Paris en hiver et 6 h 15 en été) exécute action/veille.py : recherche des actualités (dix thèmes + veille pédagogique) via l'API Mistral, détection des nouveautés via etat.txt, écriture de data/veille-AAAA-MM-JJ.json, du manifeste et de l'état en **un seul commit**. La procédure fonctionnelle de référence est documentée dans docs/tache-quotidienne.md.
+   La tâche planifiée Vibe d'origine est supprimée par le propriétaire après la première exécution validée du workflow (bascule directe).
 2. La page charge le manifeste puis les fichiers de données, marque les articles du dernier jour (bordure rouge, badges sur les onglets), plafonne chaque onglet à dix articles.
 3. Chaque commit quotidien constitue une archive dans l'historique Git.
 
@@ -60,6 +63,7 @@ Le workflow « Garde-fou veille quotidienne » ouvre automatiquement une issue s
 ```bash
 node tests/test_coquille.js
 python3 tests/test_workflow.py
+python3 tests/test_action.py
 node scripts/valider-donnees.js
 ```
 
@@ -73,3 +77,4 @@ Trente-quatre vérifications : rendu des données (attendus calculés depuis les
 - 2026-12-31 (suite) : tests rendus robustes à la donnée du jour ; filtre par source, export « À lire plus tard », diagnostic de chargement, mode hors-ligne (service worker) ; validation de schéma des données, CI et garde-fou quotidien sur GitHub Actions ; politique de conservation documentée (suppression après rotation, historique Git comme archive).
 - 2026-12-31 (vague 2) : marqueur « nouveau depuis la dernière visite », « Marquer l'onglet comme lu », export des échéances en .ics, installation sur écran d'accueil (manifeste PWA + icône), flux Atom quotidien généré par workflow, audit hebdomadaire (empreinte de la page publiée + Lighthouse).
 - 2027 (vague 3) : implémentation de la veille en workflow Mistral (`workflow/`, planifié pour un déploiement à 6 h 30 Europe/Paris) ; le déploiement est différé faute de pay-as-you-go, la tâche planifiée Vibe reste active et le code est conservé comme modèle.
+- 2027 (vague 4) : la veille passe sur GitHub Actions (`action/veille.py` + workflow « Veille quotidienne », cron 4 h 15 UTC, un seul commit) : horloge fiable, journaux publics, seul secret requis MISTRAL_API_KEY ; bascule directe après première exécution validée, suppression de la tâche Vibe.

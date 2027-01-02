@@ -1,0 +1,40 @@
+name: Veille quotidienne
+on:
+  schedule:
+    - cron: '15 4 * * *'
+  workflow_dispatch:
+
+# Une seule exécution à la fois : planifiée ou manuelle, jamais les deux.
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les dépendances
+        run: pip install "mistralai>=3.14.0"
+      - name: Exécuter la veille (recherche web Mistral + écriture des fichiers)
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python3 action/veille.py
+      - name: Commettre la veille en un seul commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- data etat.txt)" ]; then
+            git add -- data/veille-$(TZ=Europe/Paris date +%F).json data/manifest.json etat.txt
+            git commit -m "Veille du $(TZ=Europe/Paris date +%d/%m/%Y) (GitHub Actions)"
+            git push
+          else
+            echo "Rien à committer (veille déjà présente)."
+          fi

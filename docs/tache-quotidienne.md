@@ -1,6 +1,6 @@
 # Tâche quotidienne (référence)
 
-Le texte ci-dessous est la procédure exécutée chaque matin à 6 h 30 (heure de Paris) par la tâche planifiée « Veille informationnelle quotidienne » dans Vibe ; la version active vit dans la tâche planifiée elle-même et ce document en est la référence publique, l'adresse électronique étant volontairement expurgée. Le dossier `workflow/` du dépôt contient une implémentation prête de la même procédure en workflow Mistral, non déployée.
+Le texte ci-dessous est la référence fonctionnelle de la veille exécutée chaque matin par le workflow GitHub Actions « Veille quotidienne » (cron 4 h 15 UTC, soit 5 h 15 à Paris en hiver et 6 h 15 en été ; script `action/veille.py`). Jusqu'à la première exécution validée du workflow, la tâche planifiée Vibe « Veille informationnelle quotidienne (6 h 30) » reste la source du fichier du jour et sera supprimée par le propriétaire lors de la bascule. Ce document reste public, l'adresse électronique étant volontairement expurgée. Le dossier `workflow/` du dépôt contient une implémentation prête de la même procédure en workflow Mistral, non déployée.
 
 ---
 
