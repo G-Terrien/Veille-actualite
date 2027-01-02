@@ -23,24 +23,29 @@ Il résume le système et énonce les règles de vigilance à respecter sans exc
 1. **Ne jamais faire transiter le contenu de la page par l'IA.** La page est assemblée dans
    le navigateur à partir des fichiers de données ; aucun contenu de la page ne doit passer
    par un modèle de langage pour être réécrit, résumé ou « amélioré ».
-2. **Ne jamais supprimer ni désactiver la tâche planifiée** de veille quotidienne (Vibe,
-   6 h 30 heure de Paris). Elle tourne indépendamment de toute session de code ; aucun travail
-   ici ne doit la modifier sans accord explicite du propriétaire. Le dossier `workflow/` est une
-   implémentation prête non déployée : il ne remplace pas la tâche active.
-3. **Expurger les données personnelles du dépôt public.** Ce dépôt est public : ne jamais
+2. **Ne jamais supprimer ni désactiver le workflow GitHub Actions « Veille quotidienne »**
+   (`.github/workflows/veille.yml`, cron 4 h 15 UTC) ni son schedule. Il tourne indépendamment
+   de toute session de code ; aucun travail ici ne doit le modifier sans accord explicite du
+   propriétaire. Le dossier `workflow/` est une implémentation prête non déployée : elle ne
+   remplace pas le workflow actif. Jusqu'à la bascule validée, la tâche planifiée Vibe
+   (6 h 30) reste la source du fichier du jour.
+3. **Ne jamais afficher, committer ni journaliser la clé d'API Mistral** : le secret
+   `MISTRAL_API_KEY` vit uniquement dans les secrets GitHub du dépôt et est référencé par
+   `${{ secrets.MISTRAL_API_KEY }}` dans le workflow ; le script la lit dans son environnement.
+4. **Expurger les données personnelles du dépôt public.** Ce dépôt est public : ne jamais
    y écrire d'adresse électronique, de coordonnée privée ou de donnée personnelle.
    Les références publiées (README, docs) sont volontairement expurgées.
-4. **Limiter les modifications de la tâche quotidienne** aux seuls fichiers
+5. **Limiter les modifications de la tâche quotidienne** aux seuls fichiers
    `data/veille-AAAA-MM-JJ.json`, `data/manifest.json` et `etat.txt`. Ne jamais modifier
    `index.html`, `data/base.json`, `scripts/` ou `robots.txt` lors de la veille.
-5. **Ne pas utiliser Google Drive** ni aucun autre service de fichiers : le dépôt Git est la
+6. **Ne pas utiliser Google Drive** ni aucun autre service de fichiers : le dépôt Git est la
    source de vérité.
-6. **Le JSON doit être strictement valide** : pas de commentaire, pas de virgule superflue,
+7. **Le JSON doit être strictement valide** : pas de commentaire, pas de virgule superflue,
    guillemets échappés ; vérifier la validité avant chaque envoi
    (`node scripts/valider-donnees.js` et `node tests/test_coquille.js`).
-7. **Conservation** : le manifeste garde au maximum 15 fichiers ; après rotation, le fichier
+8. **Conservation** : le manifeste garde au maximum 15 fichiers ; après rotation, le fichier
    quotidien le plus ancien est supprimé du dépôt (aucune archive dans `data/`). L'archive
    durable est l'historique Git.
-8. **Fichiers générés par workflows** : `veille.xml` (flux Atom) est produit par
-   `scripts/generer-rss.js` dans le workflow « Flux Atom quotidien » — ni la tâche de veille
+9. **Fichiers générés par workflows** : `veille.xml` (flux Atom) est produit par
+   `scripts/generer-rss.js` dans le workflow « Flux Atom » — ni la tâche de veille
    ni une session de code ne le modifie à la main.

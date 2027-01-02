@@ -15,5 +15,7 @@ jobs:
         run: node tests/test_coquille.js
       - name: Tests du workflow de veille (logique pure)
         run: python3 tests/test_workflow.py
+      - name: Tests du script de veille GitHub Actions (logique pure)
+        run: python3 tests/test_action.py
       - name: Validation des données
         run: node scripts/valider-donnees.js
