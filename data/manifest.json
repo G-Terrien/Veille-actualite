@@ -2,6 +2,7 @@
  "fichiers": [
   "data/base.json",
   "data/veille-2026-12-31.json",
-  "data/veille-2027-01-01.json"
+  "data/veille-2027-01-01.json",
+  "data/veille-2027-01-02.json"
  ]
 }
