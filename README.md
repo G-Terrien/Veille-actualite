@@ -21,6 +21,7 @@ La page est une coquille statique pilotée par données :
 | manifest.webmanifest, icon.svg | Manifeste PWA : page installable sur l'écran d'accueil d'un téléphone |
 | veille.xml | Flux Atom du jour (articles du dernier fichier de données), régénéré automatiquement à chaque commit touchant data/ |
 | scripts/generer-rss.js | Génération du flux Atom : node scripts/generer-rss.js |
+| scripts/verifier-flux.js | Vérification de fraîcheur du flux Atom (utilisée par le garde-fou) : node scripts/verifier-flux.js |
 | .github/workflows/ | CI (tests de la page et du workflow + validation à chaque push), flux Atom régénéré à chaque commit de données, garde-fou quotidien (issue si aucun commit du jour, 12 h 23 heure de Paris en hiver, minute creuse pour limiter les retards du planificateur GitHub), audit hebdomadaire (empreinte de la page publiée + Lighthouse) |
 | workflow/ | Implémentation prête mais **non déployée** de la veille en workflow Mistral (bloquée : les déploiements gérés exigent le pay-as-you-go) ; conservée comme modèle d'une future migration |
 | tests/test_workflow.py | Tests de la logique pure du workflow : python3 tests/test_workflow.py |
